@@ -1,0 +1,4205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NobelQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       NobelQ — Obsidian-Style Academic Lineage Vault
+       Neutral Charcoal Dark Mode + Light Mode · All-Inter · 12pt = 100%
+       ========================================================================== */
+    :root {
+      --scale: 1;
+      color-scheme: dark;
+
+      /* Dark Mode (Neutral Charcoal) */
+      --bg-panel: #202020;
+      --bg-ribbon: #1c1c1c;
+      --bg-main: #262626;
+      --bg-topbar: #202020;
+      --bg-elevated: #2c2c2c;
+      --bg-input: #1a1a1a;
+      --pill-active: rgba(255, 255, 255, 0.08);
+      --pill-hover: rgba(255, 255, 255, 0.045);
+      --hairline: #2e2e2e;
+      --hairline-strong: #3d3d3d;
+      --indent-guide: #2e2e2e;
+
+      --text: #dadada;
+      --text-nav: #a8a8a8;
+      --text-secondary: #b0b0b0;
+      --text-muted: #7c7c7c;
+      --text-faint: #5e5e5e;
+
+      --crimson: rgb(160, 70, 70);
+      --crimson-bright: #c96868;
+      --crimson-tint: rgba(160, 70, 70, 0.16);
+      --crimson-border: rgba(160, 70, 70, 0.42);
+
+      --scroll-thumb: rgba(255, 255, 255, 0.14);
+      --scroll-thumb-hover: rgba(255, 255, 255, 0.26);
+
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+
+      --bg-panel: #f6f6f6;
+      --bg-ribbon: #f0f0f0;
+      --bg-main: #ffffff;
+      --bg-topbar: #f6f6f6;
+      --bg-elevated: #f2f2f2;
+      --bg-input: #efefef;
+      --pill-active: rgba(0, 0, 0, 0.065);
+      --pill-hover: rgba(0, 0, 0, 0.035);
+      --hairline: #e5e5e5;
+      --hairline-strong: #d4d4d4;
+      --indent-guide: #e2e2e2;
+
+      --text: #222222;
+      --text-nav: #555555;
+      --text-secondary: #4a4a4f;
+      --text-muted: #76767c;
+      --text-faint: #9a9aa0;
+
+      --crimson: rgb(160, 70, 70);
+      --crimson-bright: #a04646;
+      --crimson-tint: rgba(160, 70, 70, 0.10);
+      --crimson-border: rgba(160, 70, 70, 0.34);
+
+      --scroll-thumb: rgba(0, 0, 0, 0.16);
+      --scroll-thumb-hover: rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: calc(12pt * var(--scale));
+      font-family: var(--font);
+      background: var(--bg-main);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      background: var(--bg-main);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.62;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select {
+      font-family: var(--font);
+      color: inherit;
+      background: transparent;
+      border: none;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 1.5px solid var(--crimson-border);
+      outline-offset: 1px;
+    }
+
+    /* Theme-adapted thin scrollbars */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) transparent;
+    }
+
+    *::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    *::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: 999px;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+      background: var(--scroll-thumb-hover);
+    }
+
+    /* ==========================================================================
+       38px Obsidian Topbar
+       ========================================================================== */
+    .topbar {
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px 0 8px;
+      background: var(--bg-topbar);
+      border-bottom: 1px solid var(--hairline);
+      gap: 10px;
+      z-index: 50;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background 0.12s ease, color 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn:hover {
+      background: var(--pill-hover);
+      color: var(--text);
+    }
+
+    .hamburger-btn.active {
+      background: var(--pill-active);
+      color: var(--text);
+    }
+
+    .brand {
+      font-size: 13.5px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--text-nav);
+      white-space: nowrap;
+      padding: 4px 6px;
+      border-radius: 5px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .brand:hover {
+      background: var(--pill-hover);
+      color: var(--text);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .topbar-right::-webkit-scrollbar {
+      display: none;
+    }
+
+    .bar-btn {
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-nav);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .bar-btn:hover {
+      background: var(--pill-hover);
+      color: var(--text);
+    }
+
+    .bar-btn.active {
+      background: var(--pill-active);
+      color: var(--text);
+    }
+
+    .bar-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--hairline);
+      flex-shrink: 0;
+      margin: 0 2px;
+    }
+
+    .font-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--hairline);
+      border-radius: 5px;
+      height: 26px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .stepper-btn {
+      padding: 0 6px;
+      height: 100%;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-nav);
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .stepper-btn:hover {
+      background: var(--pill-hover);
+      color: var(--text);
+    }
+
+    .stepper-val {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-muted);
+      min-width: 34px;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       Obsidian Left Icon Ribbon + 3-Pane Workspace
+       ========================================================================== */
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ribbon {
+      width: 38px;
+      flex-shrink: 0;
+      height: 100%;
+      background: var(--bg-ribbon);
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0;
+      gap: 4px;
+      z-index: 25;
+    }
+
+    .ribbon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .ribbon-btn:hover {
+      background: var(--pill-hover);
+      color: var(--text);
+    }
+
+    .ribbon-btn.active {
+      background: var(--pill-active);
+      color: var(--text);
+    }
+
+    .ribbon-spacer {
+      flex: 1;
+    }
+
+    /* Left Obsidian Explorer Sidebar */
+    .explorer-pane {
+      width: 280px;
+      min-width: 220px;
+      max-width: 52vw;
+      height: 100%;
+      background: var(--bg-panel);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      padding: 8px 8px 0 8px;
+      overflow: hidden;
+    }
+
+    .explorer-pane.desktop-collapsed {
+      display: none;
+    }
+
+    .explorer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .explorer-tabs {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .exp-tab {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 5px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .exp-tab:hover {
+      color: var(--text);
+      background: var(--pill-hover);
+    }
+
+    .exp-tab.active {
+      color: var(--text);
+      background: var(--pill-active);
+      font-weight: 400;
+    }
+
+    .exp-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .icon-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--pill-hover);
+      color: var(--text);
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 28px;
+      padding: 0 26px 0 9px;
+      border-radius: 5px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-input);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 400;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-faint);
+    }
+
+    .search-input:focus {
+      border-color: var(--hairline-strong);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      background: var(--pill-hover);
+      color: var(--text);
+    }
+
+    .explorer-scroll {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding-right: 4px;
+      padding-bottom: 12px;
+    }
+
+    .explorer-footer {
+      height: 30px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--hairline);
+      margin: 0 -8px;
+      padding: 0 12px;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    /* Obsidian Tree Nodes — strictly regular weight (400), compact & calm */
+    .tree-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tree-children {
+      margin-left: 9px;
+      padding-left: 9px;
+      border-left: 1px solid var(--indent-guide);
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 1px;
+      margin-bottom: 2px;
+    }
+
+    .tree-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 25px;
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--text-nav);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      transition: background 0.1s ease, color 0.1s ease;
+    }
+
+    .tree-row:hover {
+      background: var(--pill-hover);
+      color: var(--text);
+    }
+
+    .tree-row.active {
+      background: var(--pill-active);
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .tree-row.folder-row,
+    .tree-row.cat-row {
+      font-weight: 400;
+      color: var(--text-nav);
+    }
+
+    .tree-row.folder-row:hover,
+    .tree-row.cat-row:hover {
+      color: var(--text);
+    }
+
+    .chev {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-faint);
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+
+    .tree-row:hover .chev {
+      color: var(--text-muted);
+    }
+
+    .chev.open {
+      transform: rotate(90deg);
+    }
+
+    .tree-label {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 400;
+    }
+
+    .empty-msg {
+      padding: 18px 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .saved-item {
+      padding: 7px 8px;
+      border-radius: 5px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .saved-item:hover {
+      background: var(--pill-hover);
+    }
+
+    .saved-title {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .saved-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Resizable Splitter */
+    .splitter {
+      width: 5px;
+      margin: 0 -2px;
+      cursor: col-resize;
+      position: relative;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .splitter::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 2px;
+      width: 1px;
+      background: var(--hairline);
+      transition: background 0.12s ease;
+    }
+
+    .splitter:hover::after,
+    .splitter.dragging::after {
+      background: var(--crimson);
+      width: 2px;
+      left: 1.5px;
+    }
+
+    .splitter.hidden {
+      display: none;
+    }
+
+    /* Mobile Backdrop */
+    .mobile-backdrop {
+      position: fixed;
+      inset: 38px 0 0 0;
+      background: rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      z-index: 38;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-backdrop.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ==========================================================================
+       Center Workspace (Tab Bar + Reading Pane / Global Graph + Status Bar)
+       ========================================================================== */
+    .center-pane {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-main);
+      position: relative;
+    }
+
+    /* 34px Obsidian Tab Bar */
+    .tab-bar {
+      height: 34px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--hairline);
+      padding: 0 6px;
+      gap: 1px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-item {
+      height: 29px;
+      max-width: 196px;
+      min-width: 96px;
+      padding: 0 7px 0 10px;
+      border-radius: 6px 6px 0 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: none;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      transition: background 0.1s ease, color 0.1s ease;
+      flex-shrink: 0;
+    }
+
+    .tab-item:not(.active)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 7px;
+      bottom: 7px;
+      width: 1px;
+      background: var(--hairline);
+    }
+
+    .tab-item:hover {
+      background: var(--pill-hover);
+      color: var(--text-nav);
+    }
+
+    .tab-item.active {
+      background: var(--bg-main);
+      color: var(--text);
+      font-weight: 400;
+      border-color: var(--hairline);
+      margin-bottom: -1px;
+      padding-bottom: 1px;
+    }
+
+    .tab-icon {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      color: var(--text-faint);
+    }
+
+    .tab-item.active .tab-icon {
+      color: var(--text-muted);
+    }
+
+    .tab-title {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 400;
+    }
+
+    .tab-close {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      line-height: 1;
+      color: var(--text-muted);
+      opacity: 0;
+      transition: opacity 0.12s ease, background 0.12s ease, color 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .tab-item:hover .tab-close,
+    .tab-item.active .tab-close {
+      opacity: 0.75;
+    }
+
+    .tab-close:hover {
+      opacity: 1 !important;
+      background: var(--pill-active);
+      color: var(--text);
+    }
+
+    .tab-add-btn {
+      width: 26px;
+      height: 26px;
+      margin-bottom: 3px;
+      margin-left: 2px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .tab-add-btn:hover {
+      background: var(--pill-hover);
+      color: var(--text);
+    }
+
+    /* Reading View */
+    .reading-scroll {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scroll-behavior: smooth;
+      padding: 30px 44px 80px;
+    }
+
+    .reading-scroll.hidden {
+      display: none;
+    }
+
+    .note-article {
+      max-width: 720px;
+      margin: 0 auto;
+      animation: noteFade 0.16s ease-out;
+    }
+
+    @keyframes noteFade {
+      from { opacity: 0.35; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .crumb-link {
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.12s ease;
+    }
+
+    .crumb-link:hover {
+      color: var(--text);
+    }
+
+    .crumb-sep {
+      color: var(--text-faint);
+    }
+
+    .note-title {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .note-subline {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .note-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .note-btn {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 5px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-panel);
+      color: var(--text-nav);
+      font-size: 0.8rem;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .note-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+
+    .note-btn.studied {
+      background: var(--crimson-tint);
+      border-color: var(--crimson-border);
+      color: var(--crimson-bright);
+    }
+
+    /* Properties Callout */
+    .props-box {
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 14px 0;
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 8px 16px;
+      font-size: 0.85rem;
+    }
+
+    .prop-key {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .prop-val {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .note-section {
+      margin-bottom: 30px;
+      scroll-margin-top: 20px;
+    }
+
+    .section-h2 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .note-p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    /* Papers List — zero read ticks */
+    .papers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .paper-card {
+      padding: 13px 15px;
+      border-radius: 7px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-panel);
+      transition: border-color 0.12s ease;
+    }
+
+    .paper-card:hover {
+      border-color: var(--hairline-strong);
+    }
+
+    .paper-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .paper-title {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.4;
+      transition: color 0.12s ease;
+    }
+
+    .paper-title:hover {
+      color: var(--crimson-bright);
+    }
+
+    .paper-save {
+      font-size: 0.76rem;
+      font-weight: 400;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline-strong);
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .paper-save:hover {
+      background: var(--pill-hover);
+      color: var(--text);
+    }
+
+    .paper-save.saved {
+      background: var(--crimson-tint);
+      border-color: var(--crimson-border);
+      color: var(--crimson-bright);
+    }
+
+    .paper-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .paper-note {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 7px;
+      line-height: 1.55;
+    }
+
+    /* Wiki-links */
+    .links-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .wiki-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      background: var(--bg-panel);
+      border: 1px solid var(--hairline);
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: var(--text-nav);
+      cursor: pointer;
+      transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+    }
+
+    .wiki-link:hover {
+      border-color: var(--crimson-border);
+      color: var(--text);
+      background: var(--bg-elevated);
+    }
+
+    .wiki-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-faint);
+      flex-shrink: 0;
+    }
+
+    .wiki-dot.laureate {
+      background: var(--crimson-bright);
+    }
+
+    .wiki-dot.bridge {
+      background: transparent;
+      border: 1.5px solid var(--crimson-bright);
+    }
+
+    /* ==========================================================================
+       Global Graph View (Radial & Timeline)
+       ========================================================================== */
+    .graph-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-main);
+      display: flex;
+    }
+
+    .graph-stage.hidden {
+      display: none;
+    }
+
+    #globalGraphCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #globalGraphCanvas:active {
+      cursor: grabbing;
+    }
+
+    .graph-top-bar {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 12;
+      gap: 10px;
+    }
+
+    .graph-layout-switcher {
+      pointer-events: auto;
+      display: inline-flex;
+      background: var(--bg-panel);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .layout-btn {
+      height: 24px;
+      padding: 0 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .layout-btn:hover {
+      color: var(--text);
+      background: var(--pill-hover);
+    }
+
+    .layout-btn.active {
+      background: var(--pill-active);
+      color: var(--text);
+    }
+
+    .graph-settings-wrap {
+      position: relative;
+      pointer-events: auto;
+    }
+
+    .graph-settings-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      background: var(--bg-panel);
+      border: 1px solid var(--hairline);
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-nav);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .graph-settings-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+
+    .graph-popover {
+      position: absolute;
+      top: 34px;
+      right: 0;
+      width: 230px;
+      background: var(--bg-panel);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 8px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 20;
+    }
+
+    .graph-popover.open {
+      display: flex;
+    }
+
+    .pop-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .pop-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-nav);
+    }
+
+    .pop-slider {
+      width: 100%;
+      accent-color: var(--crimson);
+      cursor: pointer;
+    }
+
+    .pop-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-nav);
+      cursor: pointer;
+    }
+
+    .graph-zoom-bar {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      display: inline-flex;
+      background: var(--bg-panel);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      overflow: hidden;
+      z-index: 12;
+    }
+
+    .zoom-btn {
+      height: 28px;
+      min-width: 30px;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-nav);
+      border-right: 1px solid var(--hairline);
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .zoom-btn:last-child {
+      border-right: none;
+    }
+
+    .zoom-btn:hover {
+      background: var(--pill-hover);
+      color: var(--text);
+    }
+
+    /* Subtle Obsidian Bottom Status Bar */
+    .status-bar {
+      height: 24px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+      padding: 0 14px;
+      background: var(--bg-main);
+      border-top: 1px solid var(--hairline);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       Right Sidebar (Multi-tier Local Graph + Outline + Progress)
+       ========================================================================== */
+    .right-pane {
+      width: 260px;
+      flex-shrink: 0;
+      height: 100%;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 12px 12px 24px;
+      gap: 18px;
+    }
+
+    .right-pane.hidden {
+      display: none;
+    }
+
+    .right-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .right-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .right-title {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .right-link {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .right-link:hover {
+      background: var(--pill-hover);
+      color: var(--text);
+    }
+
+    .local-graph-box {
+      width: 100%;
+      height: 220px;
+      border-radius: 7px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-main);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #localGraphCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .outline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .outline-link {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 4px;
+      border-left: 2px solid transparent;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+      cursor: pointer;
+    }
+
+    .outline-link:hover {
+      color: var(--text);
+      background: var(--pill-hover);
+    }
+
+    .outline-link.active {
+      color: var(--text);
+      font-weight: 400;
+      border-left-color: var(--crimson);
+      background: var(--pill-hover);
+    }
+
+    .progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .progress-val {
+      font-weight: 400;
+      color: var(--text-nav);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 34px;
+      right: 18px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--hairline-strong);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 400;
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints (Desktop & Mobile Drawers)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .right-pane {
+        position: fixed;
+        top: 38px;
+        right: 0;
+        bottom: 0;
+        width: min(82vw, 290px);
+        z-index: 44;
+        transform: translate3d(100%, 0, 0);
+        will-change: transform;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: -8px 0 28px rgba(0, 0, 0, 0.45);
+      }
+      .right-pane.hidden {
+        display: flex;
+        transform: translate3d(100%, 0, 0);
+      }
+      .right-pane.mobile-open {
+        display: flex;
+        transform: translate3d(0, 0, 0);
+      }
+      .reading-scroll {
+        padding: 24px 22px 72px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .ribbon {
+        display: none;
+      }
+      .explorer-pane,
+      .explorer-pane.desktop-collapsed {
+        display: flex;
+        position: fixed;
+        top: 38px;
+        left: 0;
+        bottom: 0;
+        width: min(84vw, 320px) !important;
+        min-width: 0;
+        max-width: 86vw;
+        z-index: 44;
+        border-right: 1px solid var(--hairline);
+        transform: translate3d(-100%, 0, 0);
+        will-change: transform;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: 8px 0 28px rgba(0, 0, 0, 0.45);
+      }
+      .explorer-pane.mobile-open {
+        transform: translate3d(0, 0, 0);
+      }
+      .tree-row {
+        min-height: 33px;
+        padding: 5px 8px;
+      }
+      .splitter,
+      #snapThirdBtn {
+        display: none !important;
+      }
+      .props-box {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+      .prop-key {
+        margin-top: 6px;
+      }
+      .reading-scroll {
+        padding: 20px 18px 68px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 38px Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="hamburger-btn" id="menuToggleBtn" aria-label="Toggle explorer" title="Toggle explorer">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+          <line x1="2.5" y1="4.5" x2="13.5" y2="4.5"></line>
+          <line x1="2.5" y1="8" x2="13.5" y2="8"></line>
+          <line x1="2.5" y1="11.5" x2="13.5" y2="11.5"></line>
+        </svg>
+      </button>
+      <button type="button" class="brand" id="brandBtn" title="NobelQ Home">NobelQ</button>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="bar-btn" id="openGraphBtn" title="Open Graph view">Graph</button>
+      <div class="bar-divider"></div>
+      <div class="font-stepper" aria-label="Text size">
+        <button type="button" class="stepper-btn" id="fontDecBtn" title="Decrease font size">A-</button>
+        <span class="stepper-val" id="fontScaleVal">100%</span>
+        <button type="button" class="stepper-btn" id="fontIncBtn" title="Increase font size">A+</button>
+      </div>
+      <button type="button" class="bar-btn" id="snapThirdBtn" title="Snap explorer to 1/3 width">1/3</button>
+      <button type="button" class="bar-btn" id="outlineToggleBtn" title="Toggle right sidebar">Outline</button>
+      <button type="button" class="bar-btn" id="themeToggleBtn" title="Toggle Light/Dark theme">Light</button>
+    </div>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+
+  <!-- 3-Pane Workspace -->
+  <div class="workspace">
+    <!-- Slim Obsidian Left Ribbon (Desktop) -->
+    <nav class="ribbon" aria-label="Vault ribbon">
+      <button type="button" class="ribbon-btn" id="ribbonExplorerBtn" title="File explorer">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 4.2a1 1 0 0 1 1-1h3.2l1.3 1.4H13a1 1 0 0 1 1 1v6.2a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4.2z"></path>
+        </svg>
+      </button>
+      <button type="button" class="ribbon-btn" id="ribbonGraphBtn" title="Open graph view">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35">
+          <circle cx="4" cy="4" r="1.8"></circle>
+          <circle cx="12" cy="5" r="1.8"></circle>
+          <circle cx="8" cy="12" r="1.8"></circle>
+          <line x1="5.6" y1="4.4" x2="10.2" y2="4.8"></line>
+          <line x1="4.9" y1="5.6" x2="7.2" y2="10.4"></line>
+          <line x1="11.1" y1="6.6" x2="8.8" y2="10.4"></line>
+        </svg>
+      </button>
+      <button type="button" class="ribbon-btn" id="ribbonSearchBtn" title="Search vault (/)">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+          <circle cx="7" cy="7" r="4.2"></circle>
+          <line x1="10.2" y1="10.2" x2="13.5" y2="13.5"></line>
+        </svg>
+      </button>
+      <button type="button" class="ribbon-btn" id="ribbonSavedBtn" title="Saved papers">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 2.5h8v11l-4-2.8-4 2.8z"></path>
+        </svg>
+      </button>
+      <div class="ribbon-spacer"></div>
+      <button type="button" class="ribbon-btn" id="ribbonThemeBtn" title="Toggle theme">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12.5 9.8A5.2 5.2 0 1 1 6.2 3.5a4.2 4.2 0 0 0 6.3 6.3z"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Left Obsidian Explorer -->
+    <aside class="explorer-pane" id="explorerPane" aria-label="Vault explorer">
+      <div class="explorer-head">
+        <div class="explorer-tabs">
+          <button type="button" class="exp-tab active" id="tabExplorerBtn">Explorer</button>
+          <button type="button" class="exp-tab" id="tabSavedBtn">Saved</button>
+        </div>
+        <div class="exp-actions">
+          <button type="button" class="icon-btn" id="expandAllBtn" title="Expand all folders">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 6 8 2.5 12 6"></polyline>
+              <polyline points="4 10 8 13.5 12 10"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="collapseAllBtn" title="Collapse all folders">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 3.5 8 7 12 3.5"></polyline>
+              <polyline points="4 12.5 8 9 12 12.5"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search laureates, supervisors, fields..." autocomplete="off" />
+        <button type="button" id="searchClearBtn" class="search-clear" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div class="explorer-scroll" id="explorerBody"></div>
+
+      <div class="explorer-footer">
+        <span>NobelQ</span>
+        <span id="vaultCountLabel">0 notes</span>
+      </div>
+    </aside>
+
+    <div class="splitter" id="splitter" aria-hidden="true"></div>
+
+    <!-- Center Workspace -->
+    <main class="center-pane">
+      <!-- Obsidian Tab Bar -->
+      <div class="tab-bar" id="tabBar" role="tablist" aria-label="Open tabs"></div>
+
+      <!-- Reading Pane -->
+      <div class="reading-scroll" id="readingScroll">
+        <article class="note-article" id="noteArticle"></article>
+      </div>
+
+      <!-- Global Graph View -->
+      <section class="graph-stage hidden" id="graphStage" aria-label="Global lineage graph">
+        <canvas id="globalGraphCanvas"></canvas>
+
+        <div class="graph-top-bar">
+          <div class="graph-layout-switcher" role="group" aria-label="Graph layout">
+            <button type="button" class="layout-btn active" data-layout="radial">Radial</button>
+            <button type="button" class="layout-btn" data-layout="timeline">Timeline</button>
+          </div>
+
+          <div class="graph-settings-wrap">
+            <button type="button" class="graph-settings-btn" id="graphSettingsBtn">Settings</button>
+            <div class="graph-popover" id="graphPopover">
+              <div class="pop-row">
+                <div class="pop-label">
+                  <span>Text fade threshold</span>
+                  <span id="fadeValLabel">1.15x</span>
+                </div>
+                <input type="range" id="fadeThresholdSlider" class="pop-slider" min="0.55" max="2.4" step="0.05" value="1.15" />
+              </div>
+              <label class="pop-check-row">
+                <span>Cross-discipline bridges</span>
+                <input type="checkbox" id="showBridgesCheck" checked />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="graph-zoom-bar" aria-label="Graph zoom controls">
+          <button type="button" class="zoom-btn" id="graphFitBtn" title="Fit graph">Fit</button>
+          <button type="button" class="zoom-btn" id="graphZoomInBtn" title="Zoom in">+</button>
+          <button type="button" class="zoom-btn" id="graphZoomOutBtn" title="Zoom out">-</button>
+        </div>
+      </section>
+
+      <!-- Obsidian-Style Subtle Status Bar -->
+      <footer class="status-bar" id="statusBar">
+        <span id="statusLinks">0 links</span>
+        <span id="statusStudied">0 studied</span>
+        <span id="statusSaved">0 saved</span>
+      </footer>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-pane" id="rightPane" aria-label="Local graph and outline">
+      <div class="right-block">
+        <div class="right-head">
+          <span class="right-title">Local graph</span>
+          <button type="button" class="right-link" id="expandGraphLink">Open full</button>
+        </div>
+        <div class="local-graph-box">
+          <canvas id="localGraphCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="right-block">
+        <div class="right-head">
+          <span class="right-title">On this page</span>
+        </div>
+        <nav class="outline-list" id="outlineNav"></nav>
+      </div>
+
+      <div class="right-block">
+        <div class="right-head">
+          <span class="right-title">Vault progress</span>
+        </div>
+        <div class="progress-list">
+          <div class="progress-row">
+            <span>Studied notes</span>
+            <span class="progress-val" id="progStudied">0 / 0</span>
+          </div>
+          <div class="progress-row">
+            <span>Saved papers</span>
+            <span class="progress-val" id="progSaved">0</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       1. Complete 2026 Global Dataset (All 6 Nobel Categories + Fields + Turing)
+       ========================================================================== */
+    const CATEGORIES = [
+      { id: "nobel-physics", name: "Nobel Prize in Physics", short: "Physics" },
+      { id: "nobel-chemistry", name: "Nobel Prize in Chemistry", short: "Chemistry" },
+      { id: "nobel-medicine", name: "Nobel Prize in Physiology or Medicine", short: "Medicine" },
+      { id: "nobel-economics", name: "Nobel Prize in Economic Sciences", short: "Economics" },
+      { id: "nobel-literature", name: "Nobel Prize in Literature", short: "Literature" },
+      { id: "nobel-peace", name: "Nobel Peace Prize", short: "Peace" },
+      { id: "fields-medal", name: "Fields Medal", short: "Fields" },
+      { id: "turing-award", name: "ACM A.M. Turing Award", short: "Turing" }
+    ];
+
+    const RAW_NOTES = [
+      /* ---------------------- NOBEL PRIZE IN PHYSICS ---------------------- */
+      {
+        id: "phy-clarke-devoret-martinis",
+        category: "nobel-physics",
+        isLaureate: true,
+        year: 2025,
+        name: "John Clarke, Michel Devoret & John Martinis",
+        institution: "UC Berkeley / Yale / UCSB",
+        country: "USA / France",
+        subfield: "Macroscopic quantum tunneling & superconducting circuits",
+        role: "2025 Nobel Laureates in Physics",
+        supervision: "Historical & emeritus roots; active global descendants",
+        overview: "Demonstrated macroscopic quantum tunneling and energy quantization in Josephson junctions, laying the experimental foundation for circuit QED and modern superconducting quantum processors.",
+        papers: [
+          { title: "Energy-Level Quantization in the Zero-Voltage State of a Current-Biased Josephson Junction", authors: "J. M. Martinis, M. H. Devoret, J. Clarke", year: 1985, venue: "Phys. Rev. Lett.", url: "https://doi.org/10.1103/PhysRevLett.55.1543", note: "First direct spectroscopic observation of quantized energy levels in a macroscopic superconducting circuit." },
+          { title: "Superconducting Circuits for Quantum Information: An Outlook", authors: "M. H. Devoret, R. J. Schoelkopf", year: 2013, venue: "Science", url: "https://doi.org/10.1126/science.1231930", note: "Canonical roadmap from transmon coherence to fault-tolerant bosonic and surface-code architectures." }
+        ]
+      },
+      {
+        id: "phy-wallraff",
+        category: "nobel-physics",
+        parentId: "phy-clarke-devoret-martinis",
+        year: 2025,
+        name: "Andreas Wallraff",
+        institution: "ETH Zurich (Quantum Device Lab)",
+        country: "Switzerland",
+        subfield: "Circuit QED & superconducting surface codes",
+        role: "Full Professor, ETH Zurich",
+        supervision: "Active MSc & PhD supervisor (D-PHYS / Quantum Center)",
+        overview: "Postdoctoral fellow with Michel Devoret and Rob Schoelkopf at Yale; pioneered strong coupling in circuit QED and leads ETH Zurich's Quantum Device Lab on repeated surface-code error correction.",
+        papers: [
+          { title: "Strong coupling of a single photon to a superconducting qubit using circuit quantum electrodynamics", authors: "A. Wallraff et al.", year: 2004, venue: "Nature", url: "https://doi.org/10.1038/nature02851", note: "Landmark demonstration of vacuum Rabi splitting in a solid-state superconducting resonator." },
+          { title: "Realizing repeated quantum error correction in a distance-three surface code", authors: "S. Krinner, ..., A. Wallraff", year: 2022, venue: "Nature", url: "https://doi.org/10.1038/s41586-022-04566-8", note: "17-qubit superconducting processor executing repeated stabilizer cycles." }
+        ]
+      },
+      {
+        id: "phy-leghtas",
+        category: "nobel-physics",
+        parentId: "phy-clarke-devoret-martinis",
+        year: 2025,
+        name: "Zaki Leghtas",
+        institution: "ENS-PSL / Mines Paris (LPENS & INRIA QUANTIC)",
+        country: "France",
+        subfield: "Superconducting bosonic cat qubits & autonomous QEC",
+        role: "Full Professor (HDR)",
+        supervision: "Active MSc (ICFP M2) & PhD (EDPIF) supervisor",
+        overview: "Trained with Michel Devoret at Yale; co-founder of Alice & Bob. Develops engineered two-photon dissipation to exponentially suppress bit-flip errors in cat qubits.",
+        papers: [
+          { title: "Confining the state of light to a quantum manifold by engineered two-photon loss", authors: "Z. Leghtas et al.", year: 2015, venue: "Science", url: "https://doi.org/10.1126/science.aaa2085", note: "Autonomous stabilization of coherent Schrödinger cat states in a superconducting cavity." }
+        ]
+      },
+      {
+        id: "phy-filipp",
+        category: "nobel-physics",
+        parentId: "phy-wallraff",
+        year: 2025,
+        name: "Stefan Filipp",
+        institution: "TU Munich & Walther-Meißner-Institut (WMI)",
+        country: "Germany",
+        subfield: "Superconducting quantum processors & quantum control",
+        role: "Full Professor (W3) & WMI Director",
+        supervision: "Active MSc (QST) & PhD supervisor",
+        overview: "Academic descendant of Andreas Wallraff; directs WMI Garching focusing on scalable superconducting qubit control, tunable couplers, and cryogenic microwave interconnects.",
+        papers: [
+          { title: "Quantum circuit refrigeration and tunable coupling in superconducting architectures", authors: "S. Filipp et al.", year: 2021, venue: "PRX Quantum", url: "https://journals.aps.org/prxquantum/", note: "High-fidelity two-qubit gate synthesis and flux-tunable coupling schemes." }
+        ]
+      },
+      {
+        id: "phy-hopfield-hinton",
+        category: "nobel-physics",
+        isLaureate: true,
+        year: 2024,
+        name: "John J. Hopfield & Geoffrey E. Hinton",
+        institution: "Princeton University / University of Toronto",
+        country: "USA / Canada",
+        subfield: "Statistical physics of associative memory & Boltzmann machines",
+        role: "2024 Nobel Laureates in Physics",
+        supervision: "Emeritus laureates; bridge to statistical physics & AI",
+        overview: "Translated spin-glass energy landscapes and Boltzmann statistical mechanics into recurrent associative memory networks and deep representation learning.",
+        papers: [
+          { title: "Neural networks and physical systems with emergent collective computational abilities", authors: "J. J. Hopfield", year: 1982, venue: "PNAS", url: "https://doi.org/10.1073/pnas.79.8.2554", note: "Introduced energy-based associative memory directly analogous to Ising spin systems." },
+          { title: "A Learning Algorithm for Boltzmann Machines", authors: "D. H. Ackley, G. E. Hinton, T. J. Sejnowski", year: 1985, venue: "Cognitive Science", url: "https://doi.org/10.1207/s15516709cog0901_7", note: "Formulated stochastic energy-based learning using equilibrium thermal distributions." }
+        ]
+      },
+      {
+        id: "phy-agostini-krausz-lhuillier",
+        category: "nobel-physics",
+        isLaureate: true,
+        year: 2023,
+        name: "Pierre Agostini, Ferenc Krausz & Anne L'Huillier",
+        institution: "MPQ Garching & LMU Munich / Lund University",
+        country: "Germany / Sweden / France",
+        subfield: "Attosecond light pulses & ultrafast electron dynamics",
+        role: "2023 Nobel Laureates in Physics (Krausz & L'Huillier active)",
+        supervision: "Active PhD supervision via MPQ/LMU & Lund University",
+        overview: "Pioneered high-harmonic generation and attosecond metrology, enabling direct real-time observation of electron motion inside atoms, molecules, and solids.",
+        papers: [
+          { title: "Attosecond physics", authors: "F. Krausz, M. Ivanov", year: 2009, venue: "Rev. Mod. Phys.", url: "https://doi.org/10.1103/RevModPhys.81.163", note: "Comprehensive treatise on sub-femtosecond laser pulses and electron streaking." }
+        ]
+      },
+      {
+        id: "phy-aspect-clauser-zeilinger",
+        category: "nobel-physics",
+        isLaureate: true,
+        year: 2022,
+        name: "Alain Aspect, John Clauser & Anton Zeilinger",
+        institution: "Institut d'Optique / University of Vienna",
+        country: "France / Austria / USA",
+        subfield: "Entangled photons, Bell inequalities & quantum information",
+        role: "2022 Nobel Laureates in Physics",
+        supervision: "Emeritus roots with active European quantum optics labs",
+        overview: "Closed experimental loopholes in Bell's theorem and pioneered quantum teleportation, entanglement swapping, and satellite quantum communication.",
+        papers: [
+          { title: "Experimental Test of Bell's Inequalities Using Time-Varying Analyzers", authors: "A. Aspect, J. Dalibard, G. Roger", year: 1982, venue: "Phys. Rev. Lett.", url: "https://doi.org/10.1103/PhysRevLett.49.1804", note: "Decisive optical test ruling out local hidden-variable theories with fast switching." }
+        ]
+      },
+      {
+        id: "phy-browaeys",
+        category: "nobel-physics",
+        parentId: "phy-aspect-clauser-zeilinger",
+        year: 2022,
+        name: "Antoine Browaeys",
+        institution: "Université Paris-Saclay / Institut d'Optique (LCF)",
+        country: "France",
+        subfield: "Neutral-atom Rydberg arrays & quantum simulation",
+        role: "CNRS Research Director (HDR)",
+        supervision: "Active M2 & PhD supervisor (Paris-Saclay EDOM)",
+        overview: "PhD under Alain Aspect; co-founder of Pasqal. Uses optical tweezer arrays of Rydberg atoms to simulate quantum magnetism and many-body dynamics.",
+        papers: [
+          { title: "Many-body physics with individually controlled Rydberg atoms", authors: "A. Browaeys, T. Lahaye", year: 2020, venue: "Nature Physics", url: "https://doi.org/10.1038/s41567-019-0733-z", note: "Definitive review of programmable neutral-atom quantum simulators." }
+        ]
+      },
+      {
+        id: "phy-aspelmeyer",
+        category: "nobel-physics",
+        parentId: "phy-aspect-clauser-zeilinger",
+        year: 2022,
+        name: "Markus Aspelmeyer",
+        institution: "University of Vienna & IQOQI Vienna",
+        country: "Austria",
+        subfield: "Quantum optomechanics & gravity of microscopic masses",
+        role: "Full Professor, University of Vienna",
+        supervision: "Active MSc & PhD supervisor (Vienna Doctoral School)",
+        overview: "Trained in Anton Zeilinger's Vienna group; leads experiments cooling nanoparticles to their motional ground state and measuring millimeter-scale gravitational coupling.",
+        papers: [
+          { title: "Cavity optomechanics", authors: "M. Aspelmeyer, T. J. Kippenberg, F. Marquardt", year: 2014, venue: "Rev. Mod. Phys.", url: "https://doi.org/10.1103/RevModPhys.86.1391", note: "Standard reference for radiation-pressure coupling between light and mechanical resonators." }
+        ]
+      },
+      {
+        id: "phy-parisi",
+        category: "nobel-physics",
+        isLaureate: true,
+        year: 2021,
+        name: "Giorgio Parisi",
+        institution: "Sapienza University of Rome",
+        country: "Italy",
+        subfield: "Spin glasses, replica symmetry breaking & complex systems",
+        role: "2021 Nobel Laureate in Physics",
+        supervision: "Emeritus root of the Franco-Italian statistical physics school",
+        overview: "Solved the Sherrington-Kirkpatrick spin glass via replica symmetry breaking, unveiling hidden ultrametric structure in disordered materials, optimization, and biological flocks.",
+        papers: [
+          { title: "Order Parameter for Spin-Glasses: A Function on the Interval 0-1", authors: "G. Parisi", year: 1983, venue: "Phys. Rev. Lett.", url: "https://doi.org/10.1103/PhysRevLett.50.1946", note: "Physical interpretation of replica symmetry breaking as a hierarchy of pure states." }
+        ]
+      },
+      {
+        id: "phy-biroli",
+        category: "nobel-physics",
+        parentId: "phy-parisi",
+        year: 2021,
+        name: "Giulio Biroli",
+        institution: "ENS-PSL (LPENS)",
+        country: "France",
+        subfield: "Statistical physics of glasses & machine learning",
+        role: "Full Professor (HDR), ENS-PSL",
+        supervision: "Active M2 (ICFP) & PhD (EDPIF) supervisor",
+        overview: "Bridges the Parisi-Mézard spin-glass tradition with high-dimensional non-convex optimization, diffusion generative models, and jamming transitions.",
+        papers: [
+          { title: "Dynamical regimes of diffusion models", authors: "G. Biroli, T. Bonnaire, V. de Bortoli, M. Mézard", year: 2024, venue: "Nature Communications", url: "https://doi.org/10.1038/s41467-024-54281-3", note: "Statistical-mechanics phase-transition analysis of score-based generative diffusion." }
+        ]
+      },
+      {
+        id: "phy-ricci-tersenghi",
+        category: "nobel-physics",
+        parentId: "phy-parisi",
+        year: 2021,
+        name: "Federico Ricci-Tersenghi",
+        institution: "Sapienza University of Rome",
+        country: "Italy",
+        subfield: "Disordered systems, statistical inference & phase transitions",
+        role: "Full Professor (Ordinario)",
+        supervision: "Active MSc & PhD supervisor (Sapienza Physics)",
+        overview: "PhD under Giorgio Parisi; studies algorithmic hardness thresholds, message-passing inference, and finite-dimensional spin-glass dynamics.",
+        papers: [
+          { title: "Spin Glass Theory and Far Beyond: Replica Symmetry Breaking after 40 Years", authors: "P. Charbonneau, E. Marinari, M. Mézard, G. Parisi, F. Ricci-Tersenghi et al.", year: 2023, venue: "World Scientific", url: "https://doi.org/10.1142/13341", note: "Comprehensive modern synthesis of spin glasses, inference, and computational complexity." }
+        ]
+      },
+      {
+        id: "phy-hansch",
+        category: "nobel-physics",
+        isLaureate: true,
+        year: 2005,
+        name: "Theodor W. Hänsch",
+        institution: "MPQ Garching & LMU Munich",
+        country: "Germany",
+        subfield: "Laser precision spectroscopy & optical frequency combs",
+        role: "2005 Nobel Laureate in Physics",
+        supervision: "Emeritus root of the Munich quantum optics school",
+        overview: "Invented the optical frequency comb and co-proposed Doppler laser cooling, training leaders of ultracold quantum gas and optomechanics laboratories across Europe.",
+        papers: [
+          { title: "Nobel Lecture: Passion for precision", authors: "T. W. Hänsch", year: 2006, venue: "Rev. Mod. Phys.", url: "https://doi.org/10.1103/RevModPhys.78.1297", note: "Traces laser spectroscopy from hydrogen 1S-2S transitions to octave-spanning frequency combs." }
+        ]
+      },
+      {
+        id: "phy-bloch",
+        category: "nobel-physics",
+        parentId: "phy-hansch",
+        year: 2005,
+        name: "Immanuel Bloch",
+        institution: "MPQ Garching & LMU Munich",
+        country: "Germany",
+        subfield: "Quantum gas microscopes & optical lattice simulators",
+        role: "Max Planck Director & LMU Chair",
+        supervision: "Active MSc (QST) & PhD (IMPRS-QST) supervisor",
+        overview: "PhD under Theodor Hänsch; pioneered superfluid-to-Mott-insulator transitions and single-atom-resolved quantum gas microscopy of Fermi-Hubbard matter.",
+        papers: [
+          { title: "Quantum phase transition from a superfluid to a Mott insulator in a gas of ultracold atoms", authors: "M. Greiner, O. Mandel, T. Esslinger, T. W. Hänsch, I. Bloch", year: 2002, venue: "Nature", url: "https://doi.org/10.1038/415039a", note: "Foundational experiment launching optical-lattice quantum simulation." }
+        ]
+      },
+      {
+        id: "phy-esslinger",
+        category: "nobel-physics",
+        parentId: "phy-hansch",
+        year: 2005,
+        name: "Tilman Esslinger",
+        institution: "ETH Zurich (IQE)",
+        country: "Switzerland",
+        subfield: "Fermi-Hubbard lattices, cavity QED & supersolids",
+        role: "Full Professor, ETH Zurich",
+        supervision: "Active MSc & PhD supervisor (D-PHYS)",
+        overview: "PhD under Theodor Hänsch; leads ETH Zurich's Quantum Optics group exploring topological Floquet bands, mesoscopic cold-atom transport, and cavity-mediated supersolidity.",
+        papers: [
+          { title: "Dicke quantum phase transition with a superfluid gas in an optical cavity", authors: "K. Baumann, C. Guerlin, F. Brennecke, T. Esslinger", year: 2010, venue: "Nature", url: "https://doi.org/10.1038/nature09009", note: "Realization of self-organization and the open Dicke phase transition." }
+        ]
+      },
+      {
+        id: "phy-kippenberg",
+        category: "nobel-physics",
+        parentId: "phy-hansch",
+        year: 2005,
+        name: "Tobias J. Kippenberg",
+        institution: "EPFL (K-Lab)",
+        country: "Switzerland",
+        subfield: "Integrated soliton microcombs & cavity optomechanics",
+        role: "Full Professor, EPFL",
+        supervision: "Active MSc & PhD supervisor (EPFL Physics / EE)",
+        overview: "Habilitated at MPQ Garching with Theodor Hänsch; pioneered chip-scale dissipative Kerr soliton frequency combs and ultra-low-loss silicon nitride photonics.",
+        papers: [
+          { title: "Dissipative Kerr solitons in optical microresonators", authors: "T. J. Kippenberg, A. L. Gaeta, M. Lipson, M. L. Gorodetsky", year: 2018, venue: "Science", url: "https://doi.org/10.1126/science.aan8083", note: "Review of integrated photonic frequency combs for metrology and LiDAR." }
+        ]
+      },
+      {
+        id: "phy-cohen-chu-phillips",
+        category: "nobel-physics",
+        isLaureate: true,
+        year: 1997,
+        name: "Claude Cohen-Tannoudji, Steven Chu & William D. Phillips",
+        institution: "ENS Paris (LKB) / Stanford / NIST",
+        country: "France / USA",
+        subfield: "Laser cooling & optical trapping of neutral atoms",
+        role: "1997 Nobel Laureates in Physics",
+        supervision: "Historical Kastler-Brossel & NIST cold-atom root",
+        overview: "Developed Sisyphus cooling, optical molasses, and magneto-optical traps, reducing atomic temperatures to the microkelvin regime and unlocking modern AMO physics.",
+        papers: [
+          { title: "Laser cooling below the Doppler limit by polarization gradients", authors: "J. Dalibard, C. Cohen-Tannoudji", year: 1989, venue: "J. Opt. Soc. Am. B", url: "https://doi.org/10.1364/JOSAB.6.002023", note: "Theoretical explanation of sub-Doppler Sisyphus laser cooling." }
+        ]
+      },
+      {
+        id: "phy-dalibard",
+        category: "nobel-physics",
+        parentId: "phy-cohen-chu-phillips",
+        year: 1997,
+        name: "Jean Dalibard",
+        institution: "Collège de France & ENS-PSL (LKB)",
+        country: "France",
+        subfield: "Ultracold Bose gases, synthetic gauge fields & 2D superfluids",
+        role: "Statutory Chair, Collège de France (HDR)",
+        supervision: "Active M2 (ICFP) & PhD (EDPIF) supervisor",
+        overview: "PhD under Claude Cohen-Tannoudji; pioneered box-trapped 2D Bose gases, Berezinskii-Kosterlitz-Thouless physics, and artificial magnetic fields for neutral atoms.",
+        papers: [
+          { title: "Colloquium: Artificial gauge potentials for neutral atoms", authors: "J. Dalibard, F. Gerbier, G. Juzeliūnas, P. Öhberg", year: 2011, venue: "Rev. Mod. Phys.", url: "https://doi.org/10.1103/RevModPhys.83.1523", note: "Standard reference on engineering synthetic magnetic and spin-orbit fields with lasers." }
+        ]
+      },
+      {
+        id: "phy-chevy",
+        category: "nobel-physics",
+        parentId: "phy-dalibard",
+        year: 1997,
+        name: "Frédéric Chevy",
+        institution: "ENS-PSL (LPENS)",
+        country: "France",
+        subfield: "Ultracold Fermi gases, polarons & quantum fluids",
+        role: "Full Professor (HDR), ENS-PSL",
+        supervision: "Active M2 & PhD supervisor",
+        overview: "PhD under Jean Dalibard; investigates strongly interacting Bose-Fermi mixtures, Fermi polarons, and superfluid hydrodynamics.",
+        papers: [
+          { title: "Universal phase diagram of a strongly interacting Fermi gas with unbalanced spin populations", authors: "F. Chevy", year: 2006, venue: "Phys. Rev. A", url: "https://doi.org/10.1103/PhysRevA.74.063628", note: "Introduced the Chevy ansatz for mobile impurities in a Fermi sea." }
+        ]
+      },
+
+      /* ---------------------- NOBEL PRIZE IN CHEMISTRY ---------------------- */
+      {
+        id: "chem-baker-hassabis-jumper",
+        category: "nobel-chemistry",
+        isLaureate: true,
+        year: 2024,
+        name: "David Baker, Demis Hassabis & John Jumper",
+        institution: "University of Washington (IPD) / Google DeepMind",
+        country: "USA / UK",
+        subfield: "De novo protein design & AI protein structure prediction",
+        role: "2024 Nobel Laureates in Chemistry (Baker active faculty)",
+        supervision: "Active PhD supervision at UW IPD & global alumni labs",
+        overview: "Solved the 50-year protein folding problem with AlphaFold2 and established computational de novo protein design via Rosetta and RFdiffusion.",
+        papers: [
+          { title: "Highly accurate protein structure prediction with AlphaFold", authors: "J. Jumper, ..., D. Hassabis", year: 2021, venue: "Nature", url: "https://doi.org/10.1038/s41586-021-03819-2", note: "Equivariant attention architecture predicting atomic-accuracy 3D protein folds." },
+          { title: "De novo design of protein structure and function with RFdiffusion", authors: "J. L. Watson, ..., D. Baker", year: 2023, venue: "Nature", url: "https://doi.org/10.1038/s41586-023-06415-8", note: "Generative diffusion framework for bespoke binders, enzymes, and symmetric assemblies." }
+        ]
+      },
+      {
+        id: "chem-correia",
+        category: "nobel-chemistry",
+        parentId: "chem-baker-hassabis-jumper",
+        year: 2024,
+        name: "Bruno E. Correia",
+        institution: "EPFL (LPDI)",
+        country: "Switzerland",
+        subfield: "Geometric deep learning for protein interactions & immunogens",
+        role: "Full Professor, EPFL",
+        supervision: "Active MSc & PhD supervisor (EPFL Bioengineering)",
+        overview: "Former postdoctoral fellow in David Baker's lab; pioneered MaSIF surface-fingerprint deep learning and de novo design of epitope-focused vaccines.",
+        papers: [
+          { title: "Deciphering interaction fingerprints from protein molecular surfaces using geometric deep learning", authors: "P. Gainza, ..., B. E. Correia", year: 2020, venue: "Nature Methods", url: "https://doi.org/10.1038/s41592-019-0666-6", note: "Introduced learned geometric-chemical surface descriptors for binder design." }
+        ]
+      },
+      {
+        id: "chem-charpentier-doudna",
+        category: "nobel-chemistry",
+        isLaureate: true,
+        year: 2020,
+        name: "Emmanuelle Charpentier & Jennifer Doudna",
+        institution: "Max Planck Unit for the Science of Pathogens / UC Berkeley",
+        country: "Germany / USA",
+        subfield: "CRISPR-Cas9 programmable genome editing",
+        role: "2020 Nobel Laureates in Chemistry (Both active)",
+        supervision: "Active PhD supervision at MPUSP Berlin & UC Berkeley IGI",
+        overview: "Repurposed bacterial CRISPR-Cas9 adaptive immunity into a programmable single-guide RNA endonuclease, transforming molecular biology and gene therapy.",
+        papers: [
+          { title: "A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity", authors: "M. Jinek, K. Chylinski, I. Fonfara, M. Hauer, J. A. Doudna, E. Charpentier", year: 2012, venue: "Science", url: "https://doi.org/10.1126/science.1225829", note: "Demonstrated programmable site-specific DNA cleavage using engineered sgRNA." }
+        ]
+      },
+      {
+        id: "chem-jinek",
+        category: "nobel-chemistry",
+        parentId: "chem-charpentier-doudna",
+        year: 2020,
+        name: "Martin Jinek",
+        institution: "University of Zurich",
+        country: "Switzerland",
+        subfield: "Structural biology of CRISPR-Cas & RNA-protein complexes",
+        role: "Full Professor, University of Zurich",
+        supervision: "Active MSc & PhD supervisor (UZH Biochemistry)",
+        overview: "First author of the 2012 CRISPR-Cas9 Science paper from Jennifer Doudna's lab; investigates molecular mechanisms of CRISPR nucleases, prime editing, and RNA-guided transposons.",
+        papers: [
+          { title: "Structures of Cas9 endonucleases reveal RNA-mediated conformational activation", authors: "M. Jinek et al.", year: 2014, venue: "Science", url: "https://doi.org/10.1126/science.1247997", note: "High-resolution crystal structures elucidating Cas9 target recognition and activation." }
+        ]
+      },
+      {
+        id: "chem-hell",
+        category: "nobel-chemistry",
+        isLaureate: true,
+        year: 2014,
+        name: "Stefan W. Hell",
+        institution: "MPI for Multidisciplinary Sciences (Göttingen) & MPI-MR Heidelberg",
+        country: "Germany",
+        subfield: "STED & MINFLUX super-resolution optical nanoscopy",
+        role: "2014 Nobel Laureate in Chemistry (Active MP Director)",
+        supervision: "Active PhD supervisor (IMPRS Göttingen / Heidelberg)",
+        overview: "Broke Ernst Abbe's diffraction barrier with STED microscopy and subsequently achieved single-nanometer 3D molecular localization via MINFLUX.",
+        papers: [
+          { title: "Nanometer resolution imaging and tracking of fluorescent molecules with minimal photon fluxes", authors: "F. Balzarotti, ..., S. W. Hell", year: 2017, venue: "Science", url: "https://doi.org/10.1126/science.aak9913", note: "Introduced MINFLUX, localizing single fluorophores with ~1 nm precision." }
+        ]
+      },
+
+      /* --------------- NOBEL PRIZE IN PHYSIOLOGY OR MEDICINE --------------- */
+      {
+        id: "med-kariko-weissman",
+        category: "nobel-medicine",
+        isLaureate: true,
+        year: 2023,
+        name: "Katalin Karikó & Drew Weissman",
+        institution: "University of Szeged / University of Pennsylvania",
+        country: "Hungary / USA",
+        subfield: "Nucleoside-modified mRNA therapeutics & immunology",
+        role: "2023 Nobel Laureates in Physiology or Medicine",
+        supervision: "Active research supervision (Penn Institute for RNA Innovation)",
+        overview: "Discovered that pseudouridine incorporation suppresses innate Toll-like receptor inflammation while boosting mRNA translation, enabling modern mRNA vaccines and therapeutics.",
+        papers: [
+          { title: "Suppression of RNA Recognition by Toll-like Receptors: The Impact of Nucleoside Modification", authors: "K. Karikó, M. Buckstein, H. Ni, D. Weissman", year: 2005, venue: "Immunity", url: "https://doi.org/10.1016/j.immuni.2005.06.008", note: "Foundational discovery showing nucleoside modification ablates TLR3/7/8 activation." }
+        ]
+      },
+      {
+        id: "med-pardi",
+        category: "nobel-medicine",
+        parentId: "med-kariko-weissman",
+        year: 2023,
+        name: "Norbert Pardi",
+        institution: "University of Pennsylvania (Perelman School of Medicine)",
+        country: "USA",
+        subfield: "mRNA-LNP vaccines & universal influenza/pathogen platforms",
+        role: "Associate Professor, UPenn",
+        supervision: "Active PhD & postdoc supervisor",
+        overview: "Close collaborator and mentee of Drew Weissman and Katalin Karikó; leads development of multivalent nucleoside-modified mRNA-LNP vaccines.",
+        papers: [
+          { title: "mRNA vaccines — a new era in vaccinology", authors: "N. Pardi, M. J. Hogan, F. W. Porter, D. Weissman", year: 2018, venue: "Nature Reviews Drug Discovery", url: "https://doi.org/10.1038/nrd.2017.243", note: "Authoritative review of mRNA-LNP pharmacology, delivery, and clinical design." }
+        ]
+      },
+      {
+        id: "med-paabo",
+        category: "nobel-medicine",
+        isLaureate: true,
+        year: 2022,
+        name: "Svante Pääbo",
+        institution: "MPI for Evolutionary Anthropology, Leipzig",
+        country: "Germany / Sweden",
+        subfield: "Paleogenomics & archaic human evolution",
+        role: "2022 Nobel Laureate in Medicine (Active Director)",
+        supervision: "Active PhD supervisor (IMPRS-L / Leipzig)",
+        overview: "Sequenced the Neanderthal genome and discovered the Denisovans, founding paleogenomics and revealing archaic introgression into modern human populations.",
+        papers: [
+          { title: "A Draft Sequence of the Neandertal Genome", authors: "R. E. Green, ..., S. Pääbo", year: 2010, venue: "Science", url: "https://doi.org/10.1126/science.1188021", note: "Landmark reconstruction revealing 1-4% Neanderthal ancestry in non-African humans." }
+        ]
+      },
+      {
+        id: "med-krause",
+        category: "nobel-medicine",
+        parentId: "med-paabo",
+        year: 2022,
+        name: "Johannes Krause",
+        institution: "MPI for Evolutionary Anthropology, Leipzig",
+        country: "Germany",
+        subfield: "Archaeogenetics & ancient pathogen evolution",
+        role: "Max Planck Director",
+        supervision: "Active MSc & PhD supervisor (Leipzig / Jena)",
+        overview: "PhD under Svante Pääbo; reconstructed the Denisovan mtDNA and ancient Yersinia pestis genomes to map prehistoric migrations and pandemics.",
+        papers: [
+          { title: "The complete mitochondrial DNA genome of an unknown hominin from southern Siberia", authors: "J. Krause, ..., S. Pääbo", year: 2010, venue: "Nature", url: "https://doi.org/10.1038/nature08976", note: "First genetic identification of the Denisovan hominin lineage." }
+        ]
+      },
+
+      /* ------------------ NOBEL PRIZE IN ECONOMIC SCIENCES ------------------ */
+      {
+        id: "econ-acemoglu-johnson-robinson",
+        category: "nobel-economics",
+        isLaureate: true,
+        year: 2024,
+        name: "Daron Acemoglu, Simon Johnson & James A. Robinson",
+        institution: "MIT / University of Chicago",
+        country: "USA",
+        subfield: "Political economy, institutions & technological growth",
+        role: "2024 Nobel Laureates in Economic Sciences (All active)",
+        supervision: "Active PhD supervision at MIT Economics & UChicago Harris",
+        overview: "Demonstrated empirically and theoretically how inclusive vs. extractive institutions shape long-run prosperity, inequality, and the direction of technological change.",
+        papers: [
+          { title: "The Colonial Origins of Comparative Development: An Empirical Investigation", authors: "D. Acemoglu, S. Johnson, J. A. Robinson", year: 2001, venue: "American Economic Review", url: "https://doi.org/10.1257/aer.91.5.1369", note: "Seminal instrumental-variables study linking historical institutions to modern income." }
+        ]
+      },
+      {
+        id: "econ-restrepo",
+        category: "nobel-economics",
+        parentId: "econ-acemoglu-johnson-robinson",
+        year: 2024,
+        name: "Pascual Restrepo",
+        institution: "Yale University",
+        country: "USA",
+        subfield: "Economics of automation, AI & labor markets",
+        role: "Professor of Economics, Yale",
+        supervision: "Active PhD supervisor (Yale Economics)",
+        overview: "PhD under Daron Acemoglu at MIT; co-developed the task-based framework analyzing how automation and AI displace vs. reinstate human labor.",
+        papers: [
+          { title: "The Race between Man and Machine: Implications of Technology for Growth, Factor Shares, and Employment", authors: "D. Acemoglu, P. Restrepo", year: 2018, venue: "American Economic Review", url: "https://doi.org/10.1257/aer.20160696", note: "Foundational task-based equilibrium model of automation and new task creation." }
+        ]
+      },
+      {
+        id: "econ-duflo-banerjee-kremer",
+        category: "nobel-economics",
+        isLaureate: true,
+        year: 2019,
+        name: "Abhijit Banerjee, Esther Duflo & Michael Kremer",
+        institution: "MIT (J-PAL) / University of Chicago",
+        country: "USA / France",
+        subfield: "Experimental development economics & randomized evaluations",
+        role: "2019 Nobel Laureates in Economics (All active)",
+        supervision: "Active PhD supervision at MIT, Collège de France & UChicago",
+        overview: "Pioneered field-level randomized controlled trials (RCTs) to decompose global poverty into testable micro-interventions in education, health, and credit.",
+        papers: [
+          { title: "Poor Economics: A Radical Rethinking of the Way to Fight Global Poverty", authors: "A. V. Banerjee, E. Duflo", year: 2011, venue: "PublicAffairs", url: "https://www.pooreconomics.com/", note: "Synthesis of experimental evidence across global antipoverty field trials." }
+        ]
+      },
+
+      /* --------------------- NOBEL PRIZE IN LITERATURE --------------------- */
+      {
+        id: "lit-han-kang",
+        category: "nobel-literature",
+        isLaureate: true,
+        year: 2024,
+        name: "Han Kang",
+        institution: "Seoul Institute of the Arts (Former Faculty) / Independent",
+        country: "South Korea",
+        subfield: "Poetic prose, historical trauma & embodied fragility",
+        role: "2024 Nobel Laureate in Literature",
+        supervision: "Literary root; studied across comparative literature departments",
+        overview: "Awarded for intense poetic prose confronting historical traumas and exposing the fragility of human life, spanning The Vegetarian, Human Acts, and We Do Not Part.",
+        papers: [
+          { title: "Human Acts (Sonyeoni Onda)", authors: "Han Kang (trans. Deborah Smith)", year: 2014, venue: "Changbi / Portobello", url: "https://www.nobelprize.org/prizes/literature/2024/han/facts/", note: "Polyphonic literary investigation of memory and state violence in 1980 Gwangju." }
+        ]
+      },
+      {
+        id: "lit-ernaux",
+        category: "nobel-literature",
+        isLaureate: true,
+        year: 2022,
+        name: "Annie Ernaux",
+        institution: "Cergy / French Sociological Literary Tradition",
+        country: "France",
+        subfield: "Autosociobiography, collective memory & class",
+        role: "2022 Nobel Laureate in Literature",
+        supervision: "Influential root in contemporary French literary sociology",
+        overview: "Forged an austere, impersonal 'flat writing' (écriture plate) fusing personal memory with Bourdieusian sociology to chronicle postwar French class mobility.",
+        papers: [
+          { title: "The Years (Les Années)", authors: "A. Ernaux (trans. Alison L. Strayer)", year: 2008, venue: "Gallimard / Seven Stories", url: "https://www.nobelprize.org/prizes/literature/2022/ernaux/facts/", note: "Collective autobiography spanning 1941–2006 without a singular first-person narrator." }
+        ]
+      },
+
+      /* ------------------------- NOBEL PEACE PRIZE ------------------------- */
+      {
+        id: "peace-nihon-hidankyo",
+        category: "nobel-peace",
+        isLaureate: true,
+        year: 2024,
+        name: "Nihon Hidankyo",
+        institution: "Japan Confederation of A- and H-Bomb Sufferers Organizations",
+        country: "Japan",
+        subfield: "Nuclear disarmament, witness testimony & the nuclear taboo",
+        role: "2024 Nobel Peace Prize Laureate",
+        supervision: "Civic & policy root connected to global peace & security studies",
+        overview: "Grassroots movement of Hibakusha survivors from Hiroshima and Nagasaki whose lifelong witness testimony helped establish the global normative taboo against nuclear weapons.",
+        papers: [
+          { title: "The Nuclear Taboo: The United States and the Non-Use of Nuclear Weapons Since 1945", authors: "N. Tannenwald", year: 2007, venue: "Cambridge University Press", url: "https://doi.org/10.1017/CBO9780511491726", note: "Core IR scholarship analyzing how survivor movements reinforced nuclear non-use norms." }
+        ]
+      },
+      {
+        id: "peace-gleditsch",
+        category: "nobel-peace",
+        parentId: "peace-nihon-hidankyo",
+        year: 2024,
+        name: "Kristian Skrede Gleditsch",
+        institution: "University of Essex & PRIO Oslo",
+        country: "UK / Norway",
+        subfield: "Quantitative peace research, civil conflict & nonviolent action",
+        role: "Regius Professor of Political Science",
+        supervision: "Active MSc & PhD supervisor (Essex / PRIO)",
+        overview: "Leads empirical peace science and conflict forecasting research at Essex and the Peace Research Institute Oslo (PRIO), analyzing arms control and nonviolent resistance.",
+        papers: [
+          { title: "Spatial dimensions of civil war and transnational diffusion of peace", authors: "K. S. Gleditsch", year: 2019, venue: "Journal of Peace Research", url: "https://journals.sagepub.com/home/jpr", note: "Empirical framework on regional contagion and institutional conflict resolution." }
+        ]
+      },
+
+      /* --------------------------- FIELDS MEDAL --------------------------- */
+      {
+        id: "fields-scholze",
+        category: "fields-medal",
+        isLaureate: true,
+        year: 2018,
+        name: "Peter Scholze",
+        institution: "University of Bonn & Max Planck Institute for Mathematics",
+        country: "Germany",
+        subfield: "Perfectoid spaces, condensed mathematics & p-adic geometry",
+        role: "2018 Fields Medalist (Active MPIM Director & Bonn Chair)",
+        supervision: "Active MSc & PhD supervisor (Bonn BIGS Mathematics)",
+        overview: "Invented perfectoid spaces to bridge characteristic 0 and characteristic p arithmetic geometry, and co-developed condensed mathematics with Dustin Clausen.",
+        papers: [
+          { title: "Perfectoid spaces", authors: "P. Scholze", year: 2012, venue: "Publ. Math. IHÉS", url: "https://doi.org/10.1007/s10240-012-0042-x", note: "Introduced tilting equivalences unlocking weight-monodromy and Langlands advances." }
+        ]
+      },
+      {
+        id: "fields-clausen",
+        category: "fields-medal",
+        parentId: "fields-scholze",
+        year: 2018,
+        name: "Dustin Clausen",
+        institution: "IHÉS (Institut des Hautes Études Scientifiques)",
+        country: "France",
+        subfield: "Condensed mathematics, algebraic K-theory & analytic geometry",
+        role: "Permanent Professor, IHÉS",
+        supervision: "Active PhD & postdoctoral mentor (IHÉS / Paris-Saclay)",
+        overview: "Co-creator of condensed mathematics with Peter Scholze, reformulating topological algebra and functional analysis through sheaves on profinite sets.",
+        papers: [
+          { title: "Lectures on Condensed Mathematics", authors: "D. Clausen, P. Scholze", year: 2019, venue: "University of Bonn Notes", url: "https://www.math.uni-bonn.de/people/scholze/Condensed.pdf", note: "Foundational lecture notes replacing topological abelian groups with condensed sets." }
+        ]
+      },
+      {
+        id: "fields-duminil-copin",
+        category: "fields-medal",
+        isLaureate: true,
+        year: 2022,
+        name: "Hugo Duminil-Copin",
+        institution: "IHÉS & University of Geneva",
+        country: "France / Switzerland",
+        subfield: "Statistical physics, percolation & Ising/Potts phase transitions",
+        role: "2022 Fields Medalist (Active Professor)",
+        supervision: "Active MSc & PhD supervisor (UNIGE / IHÉS)",
+        overview: "Solved long-standing problems in rigorous statistical mechanics, including triviality of the 4D Ising model and continuity of phase transitions in Potts models.",
+        papers: [
+          { title: "Marginal triviality of the scaling limits of critical 4D Ising and phi^4_4 models", authors: "M. Aizenman, H. Duminil-Copin", year: 2021, venue: "Annals of Mathematics", url: "https://doi.org/10.4007/annals.2021.194.1.3", note: "Proved that critical 4D Ising scaling limits are Gaussian via random current intersections." }
+        ]
+      },
+      {
+        id: "fields-maynard",
+        category: "fields-medal",
+        isLaureate: true,
+        year: 2022,
+        name: "James Maynard",
+        institution: "University of Oxford (Mathematical Institute)",
+        country: "UK",
+        subfield: "Analytic number theory, prime gaps & Diophantine approximation",
+        role: "2022 Fields Medalist (Active Professor)",
+        supervision: "Active MSc & DPhil supervisor (Oxford)",
+        overview: "Developed multidimensional sieve weights establishing bounded gaps between arbitrarily many primes and proved the Duffin-Schaeffer conjecture with Dimitris Koukoulopoulos.",
+        papers: [
+          { title: "Small gaps between primes", authors: "J. Maynard", year: 2015, venue: "Annals of Mathematics", url: "https://doi.org/10.4007/annals.2015.181.1.7", note: "Reduced bounded prime gaps to 600 and established bounded m-tuples of primes." }
+        ]
+      },
+      {
+        id: "fields-viazovska",
+        category: "fields-medal",
+        isLaureate: true,
+        year: 2022,
+        name: "Maryna Viazovska",
+        institution: "EPFL (Chair of Number Theory)",
+        country: "Switzerland",
+        subfield: "Sphere packing, modular forms & Fourier interpolation",
+        role: "2022 Fields Medalist (Active Full Professor)",
+        supervision: "Active MSc & PhD supervisor (EPFL Math)",
+        overview: "Solved the 8-dimensional sphere-packing problem (and 24D with collaborators) by constructing magic auxiliary functions from quasimodular forms.",
+        papers: [
+          { title: "The sphere packing problem in dimension 8", authors: "M. S. Viazovska", year: 2017, venue: "Annals of Mathematics", url: "https://doi.org/10.4007/annals.2017.185.3.7", note: "Proved optimality of the E8 lattice via explicit modular-form radial functions." }
+        ]
+      },
+      {
+        id: "fields-tao",
+        category: "fields-medal",
+        isLaureate: true,
+        year: 2006,
+        name: "Terence Tao",
+        institution: "UCLA",
+        country: "USA",
+        subfield: "Harmonic analysis, PDEs, additive combinatorics & formal proofs",
+        role: "2006 Fields Medalist (Active Professor)",
+        supervision: "Active PhD supervisor (UCLA Mathematics)",
+        overview: "Proved arbitrarily long arithmetic progressions in the primes (with Ben Green), advanced dispersive PDEs, and leads collaborative formalization in Lean 4.",
+        papers: [
+          { title: "The primes contain arbitrarily long arithmetic progressions", authors: "B. Green, T. Tao", year: 2008, venue: "Annals of Mathematics", url: "https://doi.org/10.4007/annals.2008.167.481", note: "Combined Szemerédi's theorem with pseudorandom majorants for the primes." }
+        ]
+      },
+
+      /* ------------------------ ACM A.M. TURING AWARD ------------------------ */
+      {
+        id: "turing-barto-sutton",
+        category: "turing-award",
+        isLaureate: true,
+        year: 2024,
+        name: "Andrew G. Barto & Richard S. Sutton",
+        institution: "UMass Amherst / University of Alberta (Amii)",
+        country: "USA / Canada",
+        subfield: "Reinforcement learning, temporal-difference learning & planning",
+        role: "2024 ACM Turing Award Laureates (Sutton active at UAlberta)",
+        supervision: "Active MSc & PhD supervision at University of Alberta / Amii",
+        overview: "Established the mathematical and algorithmic foundations of reinforcement learning, including temporal-difference (TD) learning, policy gradients, and Dyna planning.",
+        papers: [
+          { title: "Reinforcement Learning: An Introduction (2nd ed.)", authors: "R. S. Sutton, A. G. Barto", year: 2018, venue: "MIT Press", url: "http://incompleteideas.net/book/the-book-2nd.html", note: "Definitive textbook unifying MDPs, TD methods, and deep reinforcement learning." }
+        ]
+      },
+      {
+        id: "turing-silver",
+        category: "turing-award",
+        parentId: "turing-barto-sutton",
+        year: 2024,
+        name: "David Silver",
+        institution: "UCL & Google DeepMind",
+        country: "UK",
+        subfield: "Deep reinforcement learning, AlphaZero & search-based reasoning",
+        role: "Professor, University College London & VP at DeepMind",
+        supervision: "Active PhD supervisor (UCL Computer Science)",
+        overview: "PhD under Richard Sutton at University of Alberta; led AlphaGo, AlphaZero, and MuZero, combining Monte Carlo tree search with self-play reinforcement learning.",
+        papers: [
+          { title: "A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play", authors: "D. Silver et al.", year: 2018, venue: "Science", url: "https://doi.org/10.1126/science.aar6404", note: "Tabula rasa self-play reinforcement learning paired with neural MCTS." }
+        ]
+      },
+      {
+        id: "turing-wigderson",
+        category: "turing-award",
+        isLaureate: true,
+        year: 2023,
+        name: "Avi Wigderson",
+        institution: "Institute for Advanced Study (IAS), Princeton",
+        country: "USA / Israel",
+        subfield: "Computational complexity, derandomization & zero-knowledge proofs",
+        role: "2023 ACM Turing Award & 2021 Abel Prize Laureate",
+        supervision: "Active postdoctoral & visiting PhD mentor at IAS",
+        overview: "Reshaped theoretical computer science through hardness-vs-randomness, expander graphs, and proving that every language in NP admits zero-knowledge proofs.",
+        papers: [
+          { title: "Mathematics and Computation: A Theory Revolutionizing Technology and Science", authors: "A. Wigderson", year: 2019, venue: "Princeton University Press", url: "https://www.math.ias.edu/avi/book", note: "Panoramic synthesis of P vs NP, pseudorandomness, cryptography, and quantum complexity." }
+        ]
+      },
+      {
+        id: "turing-bengio-hinton-lecun",
+        category: "turing-award",
+        isLaureate: true,
+        year: 2018,
+        name: "Yoshua Bengio, Geoffrey Hinton & Yann LeCun",
+        institution: "Université de Montréal (Mila) / U of Toronto / NYU",
+        country: "Canada / USA / France",
+        subfield: "Deep learning, convolutional networks & neural representations",
+        role: "2018 ACM Turing Award Laureates (Bengio & LeCun active)",
+        supervision: "Active PhD supervision at Mila Montreal & NYU Courant",
+        overview: "Pioneered backpropagation, convolutional neural networks, neural language models, and attention mechanisms that power modern artificial intelligence.",
+        papers: [
+          { title: "Deep Learning", authors: "Y. LeCun, Y. Bengio, G. Hinton", year: 2015, venue: "Nature", url: "https://doi.org/10.1038/nature14539", note: "Landmark overview of hierarchical representation learning across vision and language." }
+        ]
+      },
+      {
+        id: "turing-krizhevsky-sutskever",
+        category: "turing-award",
+        parentId: "turing-bengio-hinton-lecun",
+        year: 2018,
+        name: "Kyunghyun Cho",
+        institution: "New York University (Courant / CDS)",
+        country: "USA / South Korea",
+        subfield: "Neural machine translation, sequence modeling & generative AI",
+        role: "Professor of Computer Science & Data Science, NYU",
+        supervision: "Active MSc & PhD supervisor (NYU)",
+        overview: "Postdoctoral fellow with Yoshua Bengio at Mila; co-invented the Gated Recurrent Unit (GRU) and neural attention for sequence-to-sequence translation.",
+        papers: [
+          { title: "Neural Machine Translation by Jointly Learning to Align and Translate", authors: "D. Bahdanau, K. Cho, Y. Bengio", year: 2015, venue: "ICLR", url: "https://arxiv.org/abs/1409.0473", note: "Introduced soft neural attention, a direct precursor to the Transformer." }
+        ]
+      },
+      {
+        id: "turing-goldwasser-micali",
+        category: "turing-award",
+        isLaureate: true,
+        year: 2012,
+        name: "Shafi Goldwasser & Silvio Micali",
+        institution: "UC Berkeley (Simons) / MIT CSAIL",
+        country: "USA / Italy",
+        subfield: "Modern cryptography, zero-knowledge proofs & verifiable computation",
+        role: "2012 ACM Turing Award Laureates",
+        supervision: "Active PhD & postdoctoral mentoring at Berkeley & MIT",
+        overview: "Laid the complexity-theoretic foundations of modern cryptography, defining semantic security, probabilistic encryption, and interactive zero-knowledge proofs.",
+        papers: [
+          { title: "The Knowledge Complexity of Interactive Proof Systems", authors: "S. Goldwasser, S. Micali, C. Rackoff", year: 1989, venue: "SIAM J. Comput.", url: "https://doi.org/10.1137/0218012", note: "Formalized zero-knowledge proofs, now foundational to cryptographic verification." }
+        ]
+      }
+    ];
+
+    /* Cross-disciplinary conceptual bridges */
+    const BRIDGES = [
+      { a: "phy-hopfield-hinton", b: "turing-bengio-hinton-lecun", label: "Energy-based AI" },
+      { a: "phy-parisi", b: "phy-hopfield-hinton", label: "Spin-glass landscapes" },
+      { a: "phy-biroli", b: "turing-bengio-hinton-lecun", label: "Diffusion & ML theory" },
+      { a: "chem-baker-hassabis-jumper", b: "turing-silver", label: "DeepMind AI systems" },
+      { a: "phy-parisi", b: "fields-duminil-copin", label: "Rigorous phase transitions" },
+      { a: "turing-wigderson", b: "turing-goldwasser-micali", label: "Zero-knowledge complexity" },
+      { a: "fields-scholze", b: "fields-tao", label: "Lean formalization" },
+      { a: "phy-hansch", b: "chem-hell", label: "Precision laser optics" },
+      { a: "econ-restrepo", b: "turing-bengio-hinton-lecun", label: "AI labor economics" }
+    ];
+
+    /* Lookup tables */
+    const CAT_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
+    const NOTES_MAP = Object.fromEntries(RAW_NOTES.map((n) => [n.id, n]));
+    const CHILDREN_MAP = {};
+    RAW_NOTES.forEach((n) => {
+      if (n.parentId) {
+        if (!CHILDREN_MAP[n.parentId]) CHILDREN_MAP[n.parentId] = [];
+        CHILDREN_MAP[n.parentId].push(n.id);
+      }
+    });
+
+    function getBridgesFor(id) {
+      const out = [];
+      BRIDGES.forEach((b) => {
+        if (b.a === id) out.push({ target: b.b, label: b.label });
+        else if (b.b === id) out.push({ target: b.a, label: b.label });
+      });
+      return out;
+    }
+
+    function getSiblingsFor(id) {
+      const n = NOTES_MAP[id];
+      if (!n || !n.parentId) return [];
+      return (CHILDREN_MAP[n.parentId] || []).filter((cid) => cid !== id);
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /* ==========================================================================
+       2. Safe Storage & Application State
+       ========================================================================== */
+    const safeStore = {
+      get(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      },
+      set(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch {}
+      }
+    };
+
+    const state = {
+      theme: safeStore.get("nq7_theme", "dark"),
+      scale: safeStore.get("nq7_scale", 1),
+      sidebarOpen: safeStore.get("nq7_sidebar", true),
+      outlineOpen: safeStore.get("nq7_outline", true),
+      sidebarWidth: safeStore.get("nq7_width", 280),
+      explorerTab: "explorer", // "explorer" | "saved"
+      search: "",
+      openCats: safeStore.get("nq7_openCats", { "nobel-physics": true, "nobel-chemistry": true }),
+      openFolders: safeStore.get("nq7_openFolders", { "phy-clarke-devoret-martinis": true }),
+      tabs: safeStore.get("nq7_tabs", [{ type: "note", id: "phy-clarke-devoret-martinis" }]),
+      activeTabIdx: safeStore.get("nq7_activeTab", 0),
+      selectedId: "phy-clarke-devoret-martinis",
+      studied: safeStore.get("nq7_studied", {}),
+      savedPapers: safeStore.get("nq7_saved", {}),
+      graphLayout: safeStore.get("nq7_layout", "radial"), // "radial" | "timeline"
+      fadeThreshold: safeStore.get("nq7_fade", 1.15),
+      showBridges: safeStore.get("nq7_bridges", true),
+      mobileExplorerOpen: false,
+      mobileOutlineOpen: false
+    };
+
+    // Sanitize restored tabs
+    if (!Array.isArray(state.tabs) || state.tabs.length === 0) {
+      state.tabs = [{ type: "note", id: RAW_NOTES[0].id }];
+    } else {
+      state.tabs = state.tabs.filter((t) => t.type === "graph" || NOTES_MAP[t.id]);
+      if (state.tabs.length === 0) state.tabs = [{ type: "note", id: RAW_NOTES[0].id }];
+    }
+    if (state.activeTabIdx < 0 || state.activeTabIdx >= state.tabs.length) state.activeTabIdx = 0;
+    const initActive = state.tabs[state.activeTabIdx];
+    state.selectedId = initActive.type === "note" ? initActive.id : RAW_NOTES[0].id;
+
+    function isMobile() {
+      return window.innerWidth <= 768;
+    }
+
+    function isCompact() {
+      return window.innerWidth <= 960;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    /* ==========================================================================
+       3. Preferences, Drawers & Tab Management
+       ========================================================================== */
+    function applyPreferences() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.style.setProperty("--scale", state.scale);
+      document.getElementById("fontScaleVal").textContent = `${Math.round(state.scale * 100)}%`;
+      document.getElementById("themeToggleBtn").textContent = state.theme === "dark" ? "Light" : "Dark";
+
+      const expPane = document.getElementById("explorerPane");
+      const splitter = document.getElementById("splitter");
+      const rightPane = document.getElementById("rightPane");
+      const menuBtn = document.getElementById("menuToggleBtn");
+      const outlineBtn = document.getElementById("outlineToggleBtn");
+      const backdrop = document.getElementById("mobileBackdrop");
+
+      if (!isMobile()) {
+        expPane.classList.toggle("desktop-collapsed", !state.sidebarOpen);
+        splitter.classList.toggle("hidden", !state.sidebarOpen);
+        expPane.style.width = `${state.sidebarWidth}px`;
+        expPane.classList.remove("mobile-open");
+        menuBtn.classList.toggle("active", state.sidebarOpen);
+      } else {
+        expPane.classList.remove("desktop-collapsed");
+        expPane.classList.toggle("mobile-open", state.mobileExplorerOpen);
+        menuBtn.classList.toggle("active", state.mobileExplorerOpen);
+      }
+
+      if (!isCompact()) {
+        rightPane.classList.toggle("hidden", !state.outlineOpen);
+        rightPane.classList.remove("mobile-open");
+        outlineBtn.classList.toggle("active", state.outlineOpen);
+      } else {
+        rightPane.classList.toggle("mobile-open", state.mobileOutlineOpen);
+        outlineBtn.classList.toggle("active", state.mobileOutlineOpen);
+      }
+
+      const anyMobileDrawer = (isMobile() && state.mobileExplorerOpen) || (isCompact() && state.mobileOutlineOpen);
+      backdrop.classList.toggle("visible", anyMobileDrawer);
+
+      // Ribbon active states
+      const activeTab = state.tabs[state.activeTabIdx];
+      const ribExp = document.getElementById("ribbonExplorerBtn");
+      const ribGraph = document.getElementById("ribbonGraphBtn");
+      const ribSaved = document.getElementById("ribbonSavedBtn");
+      if (ribExp) ribExp.classList.toggle("active", state.sidebarOpen && state.explorerTab === "explorer");
+      if (ribSaved) ribSaved.classList.toggle("active", state.sidebarOpen && state.explorerTab === "saved");
+      if (ribGraph) ribGraph.classList.toggle("active", activeTab && activeTab.type === "graph");
+      document.getElementById("openGraphBtn").classList.toggle("active", activeTab && activeTab.type === "graph");
+    }
+
+    function closeMobileDrawers() {
+      state.mobileExplorerOpen = false;
+      state.mobileOutlineOpen = false;
+      applyPreferences();
+    }
+
+    function saveTabs() {
+      safeStore.set("nq7_tabs", state.tabs);
+      safeStore.set("nq7_activeTab", state.activeTabIdx);
+    }
+
+    function openNote(noteId, inNewTab = false) {
+      if (!NOTES_MAP[noteId]) return;
+      state.selectedId = noteId;
+
+      // Expand parent category & ancestor chain in Explorer
+      const note = NOTES_MAP[noteId];
+      state.openCats[note.category] = true;
+      let p = note.parentId;
+      while (p) {
+        state.openFolders[p] = true;
+        p = NOTES_MAP[p]?.parentId;
+      }
+      safeStore.set("nq7_openCats", state.openCats);
+      safeStore.set("nq7_openFolders", state.openFolders);
+
+      const existingIdx = state.tabs.findIndex((t) => t.type === "note" && t.id === noteId);
+      if (existingIdx !== -1) {
+        state.activeTabIdx = existingIdx;
+      } else if (inNewTab || state.tabs[state.activeTabIdx]?.type === "graph") {
+        state.tabs.push({ type: "note", id: noteId });
+        state.activeTabIdx = state.tabs.length - 1;
+      } else {
+        state.tabs[state.activeTabIdx] = { type: "note", id: noteId };
+      }
+
+      saveTabs();
+      if (isMobile()) closeMobileDrawers();
+      renderAll();
+    }
+
+    function openGraphTab() {
+      const existingIdx = state.tabs.findIndex((t) => t.type === "graph");
+      if (existingIdx !== -1) {
+        state.activeTabIdx = existingIdx;
+      } else {
+        state.tabs.push({ type: "graph" });
+        state.activeTabIdx = state.tabs.length - 1;
+      }
+      saveTabs();
+      if (isMobile()) closeMobileDrawers();
+      renderAll();
+    }
+
+    function closeTab(idx) {
+      if (state.tabs.length <= 1) return;
+      state.tabs.splice(idx, 1);
+      if (state.activeTabIdx >= state.tabs.length) {
+        state.activeTabIdx = state.tabs.length - 1;
+      } else if (idx < state.activeTabIdx) {
+        state.activeTabIdx -= 1;
+      }
+      const cur = state.tabs[state.activeTabIdx];
+      if (cur.type === "note") state.selectedId = cur.id;
+      saveTabs();
+      renderAll();
+    }
+
+    function renderTabBar() {
+      const bar = document.getElementById("tabBar");
+      const docIcon = `<svg class="tab-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5.5L12.5 5.5v8h-8.5z"></path><polyline points="9.5 2.5 9.5 5.5 12.5 5.5"></polyline></svg>`;
+      const graphIcon = `<svg class="tab-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><circle cx="4" cy="4" r="1.7"></circle><circle cx="12" cy="5" r="1.7"></circle><circle cx="8" cy="12" r="1.7"></circle><line x1="5.5" y1="4.4" x2="10.3" y2="4.8"></line><line x1="4.8" y1="5.5" x2="7.2" y2="10.4"></line></svg>`;
+
+      const itemsHtml = state.tabs.map((tab, idx) => {
+        const isActive = idx === state.activeTabIdx;
+        const title = tab.type === "graph" ? "Graph view" : (NOTES_MAP[tab.id]?.name || "Note");
+        const icon = tab.type === "graph" ? graphIcon : docIcon;
+        return `
+          <div class="tab-item ${isActive ? "active" : ""}" data-tab-idx="${idx}" role="tab" aria-selected="${isActive}">
+            ${icon}
+            <span class="tab-title">${esc(title)}</span>
+            ${state.tabs.length > 1 ? `<button type="button" class="tab-close" data-close-idx="${idx}" aria-label="Close tab">&times;</button>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      bar.innerHTML = itemsHtml + `<button type="button" class="tab-add-btn" id="tabAddBtn" title="New graph tab">+</button>`;
+
+      bar.querySelectorAll(".tab-item").forEach((el) => {
+        const idx = Number(el.dataset.tabIdx);
+        el.addEventListener("click", (e) => {
+          if (e.target.closest(".tab-close")) return;
+          state.activeTabIdx = idx;
+          const t = state.tabs[idx];
+          if (t.type === "note") state.selectedId = t.id;
+          saveTabs();
+          renderAll();
+        });
+        el.addEventListener("auxclick", (e) => {
+          if (e.button === 1) {
+            e.preventDefault();
+            closeTab(idx);
+          }
+        });
+      });
+
+      bar.querySelectorAll(".tab-close").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeTab(Number(btn.dataset.closeIdx));
+        });
+      });
+
+      const addBtn = document.getElementById("tabAddBtn");
+      if (addBtn) {
+        addBtn.addEventListener("click", () => {
+          // Open Graph view if not open, otherwise open next unvisited note in a new tab
+          const hasGraph = state.tabs.some((t) => t.type === "graph");
+          if (!hasGraph) {
+            openGraphTab();
+          } else {
+            const openIds = new Set(state.tabs.filter((t) => t.type === "note").map((t) => t.id));
+            const next = RAW_NOTES.find((n) => !openIds.has(n.id)) || RAW_NOTES[0];
+            openNote(next.id, true);
+          }
+        });
+      }
+    }
+
+    /* ==========================================================================
+       4. Left Obsidian Explorer Renderer
+       ========================================================================== */
+    function renderExplorer() {
+      const body = document.getElementById("explorerBody");
+      document.getElementById("tabExplorerBtn").classList.toggle("active", state.explorerTab === "explorer");
+      document.getElementById("tabSavedBtn").classList.toggle("active", state.explorerTab === "saved");
+
+      if (state.explorerTab === "saved") {
+        const savedEntries = [];
+        RAW_NOTES.forEach((n) => {
+          (n.papers || []).forEach((p, idx) => {
+            const key = `${n.id}::${idx}`;
+            if (state.savedPapers[key]) {
+              savedEntries.push({ note: n, paper: p, key });
+            }
+          });
+        });
+
+        if (savedEntries.length === 0) {
+          body.innerHTML = `<div class="empty-msg">No saved papers yet. Use "Save" on any paper inside a note.</div>`;
+          return;
+        }
+
+        body.innerHTML = savedEntries.map((item) => `
+          <div class="saved-item" data-note-id="${esc(item.note.id)}">
+            <div class="saved-title">${esc(item.paper.title)}</div>
+            <div class="saved-sub">${esc(item.note.name)} · ${item.paper.year}</div>
+          </div>
+        `).join("");
+
+        body.querySelectorAll(".saved-item").forEach((el) => {
+          el.addEventListener("click", (e) => openNote(el.dataset.noteId, e.metaKey || e.ctrlKey));
+        });
+        return;
+      }
+
+      const q = state.search.trim().toLowerCase();
+      const chevSvg = `<svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 2.5 8 6 4 9.5"></polyline></svg>`;
+
+      if (q) {
+        const matches = RAW_NOTES.filter((n) => {
+          const hay = [n.name, n.institution, n.country, n.subfield, CAT_MAP[n.category].name, String(n.year)].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (matches.length === 0) {
+          body.innerHTML = `<div class="empty-msg">No matches for "${esc(state.search)}"</div>`;
+          return;
+        }
+
+        body.innerHTML = matches.map((n) => `
+          <div class="tree-row ${n.id === state.selectedId ? "active" : ""}" data-open-note="${esc(n.id)}">
+            <span class="tree-label">${esc(n.name)}</span>
+          </div>
+        `).join("");
+
+        bindExplorerClicks(body);
+        return;
+      }
+
+      function renderNodeBranch(noteId) {
+        const n = NOTES_MAP[noteId];
+        const children = CHILDREN_MAP[noteId] || [];
+        const hasKids = children.length > 0;
+        const isOpen = !!state.openFolders[noteId];
+        const isActive = state.tabs[state.activeTabIdx]?.type === "note" && state.selectedId === noteId;
+
+        if (!hasKids) {
+          return `
+            <div class="tree-row ${isActive ? "active" : ""}" data-open-note="${esc(n.id)}" style="padding-left:22px;">
+              <span class="tree-label">${esc(n.name)}</span>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="tree-group">
+            <div class="tree-row folder-row ${isActive ? "active" : ""}" data-open-note="${esc(n.id)}" data-folder-id="${esc(n.id)}">
+              <span class="chev ${isOpen ? "open" : ""}" data-toggle-folder="${esc(n.id)}">${chevSvg}</span>
+              <span class="tree-label">${esc(n.name)}</span>
+            </div>
+            ${isOpen ? `<div class="tree-children">${children.map(renderNodeBranch).join("")}</div>` : ""}
+          </div>
+        `;
+      }
+
+      const html = CATEGORIES.map((cat) => {
+        const roots = RAW_NOTES.filter((n) => n.category === cat.id && !n.parentId);
+        const isOpen = !!state.openCats[cat.id];
+        return `
+          <div class="tree-group">
+            <div class="tree-row cat-row" data-toggle-cat="${esc(cat.id)}">
+              <span class="chev ${isOpen ? "open" : ""}">${chevSvg}</span>
+              <span class="tree-label">${esc(cat.name)}</span>
+            </div>
+            ${isOpen ? `<div class="tree-children">${roots.map((r) => renderNodeBranch(r.id)).join("")}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      body.innerHTML = html;
+      bindExplorerClicks(body);
+    }
+
+    function bindExplorerClicks(container) {
+      container.querySelectorAll("[data-toggle-cat]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const cid = el.dataset.toggleCat;
+          state.openCats[cid] = !state.openCats[cid];
+          safeStore.set("nq7_openCats", state.openCats);
+          renderExplorer();
+        });
+      });
+
+      container.querySelectorAll("[data-toggle-folder]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const fid = el.dataset.toggleFolder;
+          state.openFolders[fid] = !state.openFolders[fid];
+          safeStore.set("nq7_openFolders", state.openFolders);
+          renderExplorer();
+        });
+      });
+
+      container.querySelectorAll("[data-open-note]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          const nid = el.dataset.openNote;
+          if (el.dataset.folderId) {
+            state.openFolders[nid] = true;
+            safeStore.set("nq7_openFolders", state.openFolders);
+          }
+          openNote(nid, e.metaKey || e.ctrlKey);
+        });
+        el.addEventListener("auxclick", (e) => {
+          if (e.button === 1) {
+            e.preventDefault();
+            openNote(el.dataset.openNote, true);
+          }
+        });
+      });
+    }
+
+    /* ==========================================================================
+       5. Reading Pane & Outline Renderer
+       ========================================================================== */
+    function renderReadingPane() {
+      const note = NOTES_MAP[state.selectedId] || RAW_NOTES[0];
+      const cat = CAT_MAP[note.category];
+      const parent = note.parentId ? NOTES_MAP[note.parentId] : null;
+      const children = (CHILDREN_MAP[note.id] || []).map((cid) => NOTES_MAP[cid]);
+      const bridges = getBridgesFor(note.id).map((b) => ({ note: NOTES_MAP[b.target], label: b.label })).filter((b) => b.note);
+      const isStudied = !!state.studied[note.id];
+
+      const article = document.getElementById("noteArticle");
+      const papersHtml = (note.papers || []).map((p, idx) => {
+        const key = `${note.id}::${idx}`;
+        const isSaved = !!state.savedPapers[key];
+        return `
+          <div class="paper-card">
+            <div class="paper-top">
+              <a class="paper-title" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>
+              <button type="button" class="paper-save ${isSaved ? "saved" : ""}" data-save-paper="${esc(key)}">${isSaved ? "Saved" : "Save"}</button>
+            </div>
+            <div class="paper-meta">${esc(p.authors)} · ${p.year} · ${esc(p.venue)}</div>
+            <div class="paper-note">${esc(p.note)}</div>
+          </div>
+        `;
+      }).join("");
+
+      const lineageLinks = [];
+      if (parent) {
+        lineageLinks.push(`<button type="button" class="wiki-link" data-jump="${esc(parent.id)}"><span class="wiki-dot ${parent.isLaureate ? "laureate" : ""}"></span>Advisor: ${esc(parent.name)}</button>`);
+      }
+      children.forEach((c) => {
+        lineageLinks.push(`<button type="button" class="wiki-link" data-jump="${esc(c.id)}"><span class="wiki-dot"></span>Descendant: ${esc(c.name)}</button>`);
+      });
+      bridges.forEach((b) => {
+        lineageLinks.push(`<button type="button" class="wiki-link" data-jump="${esc(b.note.id)}"><span class="wiki-dot bridge"></span>${esc(b.note.name)} (${esc(b.label)})</button>`);
+      });
+
+      article.innerHTML = `
+        <div class="breadcrumb">
+          <span class="crumb-link" data-cat-jump="${esc(cat.id)}">${esc(cat.name)}</span>
+          ${parent ? `<span class="crumb-sep">/</span><span class="crumb-link" data-jump="${esc(parent.id)}">${esc(parent.name)}</span>` : ""}
+          <span class="crumb-sep">/</span>
+          <span>${esc(note.name)}</span>
+        </div>
+
+        <h1 class="note-title">${esc(note.name)}</h1>
+        <p class="note-subline">${esc(note.role)} · ${esc(note.institution)} (${esc(note.country)})</p>
+
+        <div class="note-actions">
+          <button type="button" class="note-btn ${isStudied ? "studied" : ""}" id="toggleStudiedBtn">${isStudied ? "Studied" : "Mark studied"}</button>
+          <button type="button" class="note-btn" id="copyMdBtn">Copy markdown</button>
+          <button type="button" class="note-btn" id="focusGraphBtn">Locate in graph</button>
+        </div>
+
+        <div class="props-box" id="sec-properties">
+          <span class="prop-key">Award category</span>
+          <span class="prop-val">${esc(cat.name)} (${note.year})</span>
+          <span class="prop-key">Institution</span>
+          <span class="prop-val">${esc(note.institution)}</span>
+          <span class="prop-key">Research subfield</span>
+          <span class="prop-val">${esc(note.subfield)}</span>
+          <span class="prop-key">Supervision</span>
+          <span class="prop-val">${esc(note.supervision)}</span>
+        </div>
+
+        <section class="note-section" id="sec-overview">
+          <h2 class="section-h2">Overview</h2>
+          <p class="note-p">${esc(note.overview)}</p>
+        </section>
+
+        <section class="note-section" id="sec-papers">
+          <h2 class="section-h2">Foundational papers</h2>
+          <div class="papers-list">${papersHtml || `<p class="note-p">No papers indexed yet.</p>`}</div>
+        </section>
+
+        <section class="note-section" id="sec-lineage">
+          <h2 class="section-h2">Lineage &amp; bridges</h2>
+          <div class="links-grid">${lineageLinks.length ? lineageLinks.join("") : `<p class="note-p">Root note with no recorded descendants yet.</p>`}</div>
+        </section>
+      `;
+
+      // Bind interactions
+      article.querySelectorAll("[data-jump]").forEach((el) => {
+        el.addEventListener("click", (e) => openNote(el.dataset.jump, e.metaKey || e.ctrlKey));
+      });
+
+      article.querySelectorAll("[data-cat-jump]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const cid = el.dataset.catJump;
+          state.openCats[cid] = true;
+          state.explorerTab = "explorer";
+          if (!isMobile()) state.sidebarOpen = true;
+          else state.mobileExplorerOpen = true;
+          safeStore.set("nq7_openCats", state.openCats);
+          applyPreferences();
+          renderExplorer();
+        });
+      });
+
+      article.querySelectorAll("[data-save-paper]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.savePaper;
+          state.savedPapers[key] = !state.savedPapers[key];
+          if (!state.savedPapers[key]) delete state.savedPapers[key];
+          safeStore.set("nq7_saved", state.savedPapers);
+          renderReadingPane();
+          renderProgress();
+          if (state.explorerTab === "saved") renderExplorer();
+        });
+      });
+
+      document.getElementById("toggleStudiedBtn").addEventListener("click", () => {
+        state.studied[note.id] = !state.studied[note.id];
+        if (!state.studied[note.id]) delete state.studied[note.id];
+        safeStore.set("nq7_studied", state.studied);
+        renderReadingPane();
+        renderProgress();
+      });
+
+      document.getElementById("copyMdBtn").addEventListener("click", () => {
+        const md = [
+          `# ${note.name}`,
+          `- **Category:** ${cat.name} (${note.year})`,
+          `- **Institution:** ${note.institution} (${note.country})`,
+          `- **Subfield:** ${note.subfield}`,
+          `- **Supervision:** ${note.supervision}`,
+          ``,
+          `## Overview`,
+          note.overview,
+          ``,
+          `## Foundational papers`,
+          ...(note.papers || []).map((p) => `- [${p.title}](${p.url}) — ${p.authors} (${p.year}, ${p.venue})`)
+        ].join("\n");
+        copyTextSafe(md);
+      });
+
+      document.getElementById("focusGraphBtn").addEventListener("click", () => {
+        openGraphTab();
+        focusNodeInGlobalGraph(note.id);
+      });
+
+      // Render Outline
+      const sections = [
+        { id: "sec-properties", label: "Properties" },
+        { id: "sec-overview", label: "Overview" },
+        { id: "sec-papers", label: "Foundational papers" },
+        { id: "sec-lineage", label: "Lineage & bridges" }
+      ];
+      const outlineNav = document.getElementById("outlineNav");
+      outlineNav.innerHTML = sections.map((s, i) => `
+        <button type="button" class="outline-link ${i === 0 ? "active" : ""}" data-target="${s.id}">${s.label}</button>
+      `).join("");
+
+      outlineNav.querySelectorAll(".outline-link").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.target);
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (isCompact()) closeMobileDrawers();
+        });
+      });
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Markdown copied")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Markdown copied");
+      } catch {
+        showToast("Could not copy markdown");
+      }
+    }
+
+    function renderProgress() {
+      const studiedCount = Object.values(state.studied).filter(Boolean).length;
+      const savedCount = Object.values(state.savedPapers).filter(Boolean).length;
+      document.getElementById("progStudied").textContent = `${studiedCount} / ${RAW_NOTES.length}`;
+      document.getElementById("progSaved").textContent = String(savedCount);
+
+      const vaultCountEl = document.getElementById("vaultCountLabel");
+      if (vaultCountEl) vaultCountEl.textContent = `${RAW_NOTES.length} notes`;
+
+      const note = NOTES_MAP[state.selectedId];
+      const linkCount = note
+        ? (note.parentId ? 1 : 0) + (CHILDREN_MAP[note.id] ? CHILDREN_MAP[note.id].length : 0) + getBridgesFor(note.id).length
+        : 0;
+      document.getElementById("statusLinks").textContent = `${linkCount} ${linkCount === 1 ? "link" : "links"}`;
+      document.getElementById("statusStudied").textContent = `${studiedCount} studied`;
+      document.getElementById("statusSaved").textContent = `${savedCount} saved`;
+    }
+
+    /* ==========================================================================
+       6. Structurally Unique Multi-Tier Local Graph (220px Right Pane)
+       ========================================================================== */
+    const localGraph = {
+      nodes: [],
+      edges: [],
+      hoveredId: null,
+      w: 236,
+      h: 220
+    };
+
+    function rebuildLocalGraph() {
+      const centerId = state.selectedId;
+      const center = NOTES_MAP[centerId];
+      if (!center) return;
+
+      const nodes = [];
+      const edges = [];
+      const seen = new Set([centerId]);
+
+      const cx = localGraph.w / 2;
+      const cy = localGraph.h / 2;
+      const R = Math.min(localGraph.w, localGraph.h) * 0.44;
+
+      nodes.push({ id: centerId, x: cx, y: cy, r: 6.5, role: "center", tag: "Current" });
+
+      // 1. Direct advisor (close upward spine: 0.40 R) + 2nd-hop grandparent (0.78 R)
+      if (center.parentId && NOTES_MAP[center.parentId]) {
+        const pid = center.parentId;
+        seen.add(pid);
+        const px = cx;
+        const py = cy - R * 0.44;
+        nodes.push({ id: pid, x: px, y: py, r: 5, role: "advisor", tag: "Advisor" });
+        edges.push({ from: pid, to: centerId, kind: "lineage" });
+
+        const grandId = NOTES_MAP[pid].parentId;
+        if (grandId && NOTES_MAP[grandId] && !seen.has(grandId)) {
+          seen.add(grandId);
+          nodes.push({ id: grandId, x: cx, y: cy - R * 0.84, r: 4, role: "grandparent", tag: "2nd hop" });
+          edges.push({ from: grandId, to: pid, kind: "lineage" });
+        }
+      }
+
+      // 2. Direct descendants (staggered near/far fan: 0.46 R & 0.68 R) + 2nd-hop grandchildren (0.88 R)
+      const kids = (CHILDREN_MAP[centerId] || []).filter((cid) => !seen.has(cid));
+      kids.forEach((cid, i) => {
+        seen.add(cid);
+        const spread = kids.length === 1 ? 0 : ((i / (kids.length - 1)) - 0.5) * 1.45;
+        const angle = Math.PI / 2 + spread;
+        const dist = (i % 2 === 0 ? 0.48 : 0.68) * R;
+        const kx = cx + Math.cos(angle) * dist;
+        const ky = cy + Math.sin(angle) * dist;
+        nodes.push({ id: cid, x: kx, y: ky, r: 4.8, role: "descendant", tag: "Descendant" });
+        edges.push({ from: centerId, to: cid, kind: "lineage" });
+
+        const gkids = (CHILDREN_MAP[cid] || []).filter((g) => !seen.has(g)).slice(0, 2);
+        gkids.forEach((gid, gi) => {
+          seen.add(gid);
+          const ga = angle + (gkids.length === 1 ? 0 : (gi === 0 ? -0.22 : 0.22));
+          nodes.push({ id: gid, x: cx + Math.cos(ga) * R * 0.90, y: cy + Math.sin(ga) * R * 0.90, r: 3.6, role: "grandchild", tag: "2nd hop" });
+          edges.push({ from: cid, to: gid, kind: "lineage" });
+        });
+      });
+
+      // 3. Academic siblings (mid-distance lateral arc: 0.62 R)
+      const sibs = getSiblingsFor(centerId).filter((s) => !seen.has(s)).slice(0, 3);
+      sibs.forEach((sid, i) => {
+        seen.add(sid);
+        const side = i % 2 === 0 ? -1 : 1;
+        const angle = side < 0 ? Math.PI + (i * 0.18 - 0.1) : (i * 0.18 - 0.1);
+        nodes.push({ id: sid, x: cx + Math.cos(angle) * R * 0.64, y: cy + Math.sin(angle) * R * 0.64, r: 4.2, role: "sibling", tag: "Sibling" });
+        edges.push({ from: centerId, to: sid, kind: "sibling" });
+      });
+
+      // 4. Cross-disciplinary bridges (outer rim: 0.86 R, hollow crimson rings)
+      const bridges = getBridgesFor(centerId).filter((b) => !seen.has(b.target)).slice(0, 3);
+      bridges.forEach((b, i) => {
+        seen.add(b.target);
+        const baseAngle = -Math.PI / 5 + i * 0.65;
+        nodes.push({ id: b.target, x: cx + Math.cos(baseAngle) * R * 0.86, y: cy + Math.sin(baseAngle) * R * 0.86, r: 4.6, role: "bridge", tag: "Bridge" });
+        edges.push({ from: centerId, to: b.target, kind: "bridge" });
+      });
+
+      localGraph.nodes = nodes;
+      localGraph.edges = edges;
+      drawLocalGraph();
+    }
+
+    function drawLocalGraph() {
+      const canvas = document.getElementById("localGraphCanvas");
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      localGraph.w = rect.width;
+      localGraph.h = rect.height;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      const dark = state.theme === "dark";
+      const cx = rect.width / 2;
+      const cy = rect.height / 2;
+      const R = Math.min(rect.width, rect.height) * 0.44;
+
+      // Subtle concentric distance rings
+      ctx.save();
+      ctx.strokeStyle = dark ? "rgba(255,255,255,0.045)" : "rgba(0,0,0,0.055)";
+      ctx.lineWidth = 1;
+      [0.44, 0.68, 0.88].forEach((f) => {
+        ctx.beginPath();
+        ctx.setLineDash(f === 0.88 ? [3, 3] : []);
+        ctx.arc(cx, cy, R * f, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      const nodeMap = Object.fromEntries(localGraph.nodes.map((n) => [n.id, n]));
+
+      // Draw curved edges
+      localGraph.edges.forEach((e) => {
+        const a = nodeMap[e.from];
+        const b = nodeMap[e.to];
+        if (!a || !b) return;
+        const isHot = localGraph.hoveredId && (localGraph.hoveredId === e.from || localGraph.hoveredId === e.to);
+
+        ctx.save();
+        ctx.beginPath();
+        if (e.kind === "bridge" || e.kind === "sibling") {
+          const mx = (a.x + b.x) / 2 + (b.y - a.y) * 0.18;
+          const my = (a.y + b.y) / 2 - (b.x - a.x) * 0.18;
+          ctx.moveTo(a.x, a.y);
+          ctx.quadraticCurveTo(mx, my, b.x, b.y);
+          if (e.kind === "bridge") ctx.setLineDash([3, 3]);
+        } else {
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+        }
+        ctx.strokeStyle = isHot
+          ? "rgba(201, 104, 104, 0.85)"
+          : e.kind === "bridge"
+            ? "rgba(160, 70, 70, 0.42)"
+            : dark ? "rgba(255,255,255,0.16)" : "rgba(0,0,0,0.18)";
+        ctx.lineWidth = isHot ? 1.5 : 1;
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Draw nodes
+      localGraph.nodes.forEach((n) => {
+        const isHover = localGraph.hoveredId === n.id;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, isHover ? n.r + 1.2 : n.r, 0, Math.PI * 2);
+
+        if (n.role === "center") {
+          ctx.fillStyle = "#c96868";
+          ctx.fill();
+        } else if (n.role === "bridge") {
+          ctx.fillStyle = dark ? "#262626" : "#ffffff";
+          ctx.fill();
+          ctx.lineWidth = 1.6;
+          ctx.strokeStyle = "#c96868";
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = isHover ? "#c96868" : (dark ? "#8c8c8c" : "#6c6c72");
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      // Label hovered node (or center node subtly)
+      const targetId = localGraph.hoveredId || state.selectedId;
+      const targetNode = nodeMap[targetId];
+      if (targetNode && NOTES_MAP[targetId]) {
+        const shortName = NOTES_MAP[targetId].name.split("&")[0].split(",")[0].trim();
+        const label = localGraph.hoveredId ? `${shortName} · ${targetNode.tag}` : shortName;
+        ctx.save();
+        ctx.font = "400 11px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = dark ? "#dadada" : "#222222";
+        const ly = targetNode.y < 24 ? targetNode.y + targetNode.r + 14 : targetNode.y - targetNode.r - 7;
+        ctx.fillText(label, Math.max(46, Math.min(rect.width - 46, targetNode.x)), ly);
+        ctx.restore();
+      }
+    }
+
+    function bindLocalGraphEvents() {
+      const canvas = document.getElementById("localGraphCanvas");
+      function hitNode(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        for (let i = localGraph.nodes.length - 1; i >= 0; i--) {
+          const n = localGraph.nodes[i];
+          const dx = x - n.x;
+          const dy = y - n.y;
+          if (dx * dx + dy * dy <= (n.r + 7) * (n.r + 7)) return n;
+        }
+        return null;
+      }
+
+      canvas.addEventListener("mousemove", (e) => {
+        const hit = hitNode(e.clientX, e.clientY);
+        const hid = hit ? hit.id : null;
+        if (hid !== localGraph.hoveredId) {
+          localGraph.hoveredId = hid;
+          canvas.style.cursor = hid ? "pointer" : "default";
+          drawLocalGraph();
+        }
+      });
+
+      canvas.addEventListener("mouseleave", () => {
+        if (localGraph.hoveredId) {
+          localGraph.hoveredId = null;
+          drawLocalGraph();
+        }
+      });
+
+      canvas.addEventListener("click", (e) => {
+        const hit = hitNode(e.clientX, e.clientY);
+        if (hit && hit.id !== state.selectedId) {
+          openNote(hit.id, e.metaKey || e.ctrlKey);
+        }
+      });
+    }
+
+    /* ==========================================================================
+       7. Global Obsidian Graph (Radial & Timeline, 550ms Morph, Zoom-Gated Labels)
+       ========================================================================== */
+    const gGraph = {
+      nodes: [],
+      edges: [],
+      cam: { x: 0, y: 0, zoom: 0.82 },
+      targetCam: { x: 0, y: 0, zoom: 0.82 },
+      vel: { x: 0, y: 0 },
+      morphStart: 0,
+      morphDur: 550,
+      morphing: false,
+      hoveredId: null,
+      dragging: false,
+      dragMoved: false,
+      lastPtr: { x: 0, y: 0 },
+      pinchDist: 0,
+      w: 800,
+      h: 600,
+      rafId: null
+    };
+
+    function getGen(note) {
+      if (!note.parentId) return 0;
+      const p = NOTES_MAP[note.parentId];
+      if (!p || !p.parentId) return 1;
+      return 2;
+    }
+
+    function computeRadialTargets() {
+      const targets = {};
+      const catCount = CATEGORIES.length;
+      const sectorSpan = (Math.PI * 2) / catCount;
+
+      CATEGORIES.forEach((cat, ci) => {
+        const roots = RAW_NOTES.filter((n) => n.category === cat.id && !n.parentId);
+        const startA = -Math.PI / 2 + ci * sectorSpan;
+        const pad = 0.08;
+        const usable = sectorSpan - pad * 2;
+
+        roots.forEach((root, ri) => {
+          const a0 = startA + pad + ((ri + 0.5) / Math.max(1, roots.length)) * usable;
+          targets[root.id] = { x: Math.cos(a0) * 165, y: Math.sin(a0) * 165 };
+
+          const g1 = CHILDREN_MAP[root.id] || [];
+          g1.forEach((c1Id, i1) => {
+            const subSpan = usable / Math.max(1, roots.length);
+            const a1 = a0 + ((i1 - (g1.length - 1) / 2) * Math.min(0.16, subSpan * 0.42));
+            targets[c1Id] = { x: Math.cos(a1) * 285, y: Math.sin(a1) * 285 };
+
+            const g2 = CHILDREN_MAP[c1Id] || [];
+            g2.forEach((c2Id, i2) => {
+              const a2 = a1 + (i2 - (g2.length - 1) / 2) * 0.11;
+              targets[c2Id] = { x: Math.cos(a2) * 380, y: Math.sin(a2) * 380 };
+            });
+          });
+        });
+      });
+
+      return targets;
+    }
+
+    function computeTimelineTargets() {
+      const targets = {};
+      const minY = 1997;
+      const maxY = 2025;
+      const xSpan = 820;
+      const laneGap = 86;
+      const yTop = -((CATEGORIES.length - 1) * laneGap) / 2;
+
+      CATEGORIES.forEach((cat, ci) => {
+        const laneY = yTop + ci * laneGap;
+        const roots = RAW_NOTES.filter((n) => n.category === cat.id && !n.parentId);
+
+        roots.forEach((root, ri) => {
+          const t = (Math.max(minY, Math.min(maxY, root.year)) - minY) / (maxY - minY);
+          const rx = -xSpan / 2 + t * xSpan;
+          const ry = laneY + (ri % 2 === 0 ? -10 : 10);
+          targets[root.id] = { x: rx, y: ry };
+
+          const g1 = CHILDREN_MAP[root.id] || [];
+          g1.forEach((c1Id, i1) => {
+            const c1x = rx + 62;
+            const c1y = ry + (i1 - (g1.length - 1) / 2) * 26;
+            targets[c1Id] = { x: c1x, y: c1y };
+
+            const g2 = CHILDREN_MAP[c1Id] || [];
+            g2.forEach((c2Id, i2) => {
+              targets[c2Id] = { x: c1x + 56, y: c1y + (i2 - (g2.length - 1) / 2) * 20 };
+            });
+          });
+        });
+      });
+
+      return targets;
+    }
+
+    function initGlobalGraph() {
+      const initTargets = state.graphLayout === "radial" ? computeRadialTargets() : computeTimelineTargets();
+      gGraph.nodes = RAW_NOTES.map((n) => {
+        const pos = initTargets[n.id] || { x: 0, y: 0 };
+        const gen = getGen(n);
+        const deg = (n.parentId ? 1 : 0) + (CHILDREN_MAP[n.id]?.length || 0);
+        return {
+          id: n.id,
+          name: n.name,
+          category: n.category,
+          gen,
+          r: gen === 0 ? Math.min(9.5, 6.2 + deg * 0.7) : gen === 1 ? 5.2 : 4.1,
+          x: pos.x,
+          y: pos.y,
+          sx: pos.x,
+          sy: pos.y,
+          tx: pos.x,
+          ty: pos.y
+        };
+      });
+
+      gGraph.edges = [];
+      RAW_NOTES.forEach((n) => {
+        if (n.parentId && NOTES_MAP[n.parentId]) {
+          gGraph.edges.push({ from: n.parentId, to: n.id, kind: "lineage" });
+        }
+      });
+      BRIDGES.forEach((b) => {
+        if (NOTES_MAP[b.a] && NOTES_MAP[b.b]) {
+          gGraph.edges.push({ from: b.a, to: b.b, kind: "bridge" });
+        }
+      });
+    }
+
+    function switchGraphLayout(layout) {
+      state.graphLayout = layout;
+      safeStore.set("nq7_layout", layout);
+      document.querySelectorAll(".layout-btn").forEach((b) => b.classList.toggle("active", b.dataset.layout === layout));
+
+      const targets = layout === "radial" ? computeRadialTargets() : computeTimelineTargets();
+      gGraph.nodes.forEach((n) => {
+        n.sx = n.x;
+        n.sy = n.y;
+        const t = targets[n.id] || { x: 0, y: 0 };
+        n.tx = t.x;
+        n.ty = t.y;
+      });
+      gGraph.morphStart = performance.now();
+      gGraph.morphing = true;
+      fitGlobalGraph();
+      scheduleGraphFrame();
+    }
+
+    function fitGlobalGraph() {
+      if (!gGraph.nodes.length) return;
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      gGraph.nodes.forEach((n) => {
+        const x = gGraph.morphing ? n.tx : n.x;
+        const y = gGraph.morphing ? n.ty : n.y;
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      });
+      const pad = 110;
+      const bw = Math.max(200, (maxX - minX) + pad * 2);
+      const bh = Math.max(200, (maxY - minY) + pad * 2);
+      gGraph.targetCam.x = (minX + maxX) / 2;
+      gGraph.targetCam.y = (minY + maxY) / 2;
+      gGraph.targetCam.zoom = Math.max(0.32, Math.min(1.35, Math.min(gGraph.w / bw, gGraph.h / bh)));
+      scheduleGraphFrame();
+    }
+
+    function focusNodeInGlobalGraph(noteId) {
+      const node = gGraph.nodes.find((n) => n.id === noteId);
+      if (!node) return;
+      gGraph.targetCam.x = node.tx;
+      gGraph.targetCam.y = node.ty;
+      gGraph.targetCam.zoom = 1.45;
+      gGraph.hoveredId = noteId;
+      scheduleGraphFrame();
+    }
+
+    function resizeGlobalCanvas() {
+      const stage = document.getElementById("graphStage");
+      const canvas = document.getElementById("globalGraphCanvas");
+      if (!stage || stage.classList.contains("hidden")) return;
+      const rect = stage.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      gGraph.w = rect.width;
+      gGraph.h = rect.height;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      scheduleGraphFrame();
+    }
+
+    function scheduleGraphFrame() {
+      if (!gGraph.rafId) {
+        gGraph.rafId = requestAnimationFrame(tickGlobalGraph);
+      }
+    }
+
+    function tickGlobalGraph(now) {
+      gGraph.rafId = null;
+      let needsMore = false;
+
+      // 550ms cubic ease-out layout morph
+      if (gGraph.morphing) {
+        const t = Math.min(1, (now - gGraph.morphStart) / gGraph.morphDur);
+        const ease = 1 - Math.pow(1 - t, 3);
+        gGraph.nodes.forEach((n) => {
+          n.x = n.sx + (n.tx - n.sx) * ease;
+          n.y = n.sy + (n.ty - n.sy) * ease;
+        });
+        if (t < 1) needsMore = true;
+        else gGraph.morphing = false;
+      }
+
+      // Gentle inertial glide after touch/drag pan
+      if (!gGraph.dragging && (Math.abs(gGraph.vel.x) > 0.08 || Math.abs(gGraph.vel.y) > 0.08)) {
+        gGraph.targetCam.x -= gGraph.vel.x / gGraph.cam.zoom;
+        gGraph.targetCam.y -= gGraph.vel.y / gGraph.cam.zoom;
+        gGraph.vel.x *= 0.88;
+        gGraph.vel.y *= 0.88;
+        needsMore = true;
+      } else if (!gGraph.dragging) {
+        gGraph.vel.x = 0;
+        gGraph.vel.y = 0;
+      }
+
+      // Silky camera interpolation
+      const dx = gGraph.targetCam.x - gGraph.cam.x;
+      const dy = gGraph.targetCam.y - gGraph.cam.y;
+      const dz = gGraph.targetCam.zoom - gGraph.cam.zoom;
+      if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1 || Math.abs(dz) > 0.001) {
+        gGraph.cam.x += dx * 0.18;
+        gGraph.cam.y += dy * 0.18;
+        gGraph.cam.zoom += dz * 0.18;
+        needsMore = true;
+      } else {
+        gGraph.cam.x = gGraph.targetCam.x;
+        gGraph.cam.y = gGraph.targetCam.y;
+        gGraph.cam.zoom = gGraph.targetCam.zoom;
+      }
+
+      drawGlobalGraph();
+      if (needsMore) scheduleGraphFrame();
+    }
+
+    function drawGlobalGraph() {
+      const stage = document.getElementById("graphStage");
+      if (stage.classList.contains("hidden")) return;
+      const canvas = document.getElementById("globalGraphCanvas");
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dark = state.theme === "dark";
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, gGraph.w, gGraph.h);
+
+      ctx.save();
+      ctx.translate(gGraph.w / 2, gGraph.h / 2);
+      ctx.scale(gGraph.cam.zoom, gGraph.cam.zoom);
+      ctx.translate(-gGraph.cam.x, -gGraph.cam.y);
+
+      // Structural backdrop guides
+      if (state.graphLayout === "radial") {
+        ctx.save();
+        ctx.strokeStyle = dark ? "rgba(255,255,255,0.045)" : "rgba(0,0,0,0.055)";
+        ctx.lineWidth = 1 / gGraph.cam.zoom;
+        ctx.setLineDash([4 / gGraph.cam.zoom, 4 / gGraph.cam.zoom]);
+        [165, 285, 380].forEach((rad) => {
+          ctx.beginPath();
+          ctx.arc(0, 0, rad, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+
+        // Center NobelQ label
+        ctx.font = "400 13px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = dark ? "rgba(255,255,255,0.22)" : "rgba(0,0,0,0.24)";
+        ctx.fillText("NobelQ", 0, 0);
+
+        // Outer discipline labels
+        const span = (Math.PI * 2) / CATEGORIES.length;
+        ctx.font = "400 12px Inter, sans-serif";
+        ctx.fillStyle = dark ? "rgba(255,255,255,0.34)" : "rgba(0,0,0,0.38)";
+        CATEGORIES.forEach((cat, i) => {
+          const midA = -Math.PI / 2 + (i + 0.5) * span;
+          ctx.fillText(cat.short, Math.cos(midA) * 430, Math.sin(midA) * 430);
+        });
+        ctx.restore();
+      } else {
+        // Timeline vertical year guides & lane labels
+        ctx.save();
+        const years = [1997, 2005, 2012, 2018, 2022, 2025];
+        const xSpan = 820;
+        const laneGap = 86;
+        const yTop = -((CATEGORIES.length - 1) * laneGap) / 2;
+        const yBot = -yTop;
+
+        ctx.strokeStyle = dark ? "rgba(255,255,255,0.045)" : "rgba(0,0,0,0.055)";
+        ctx.lineWidth = 1 / gGraph.cam.zoom;
+        ctx.font = "400 11px Inter, sans-serif";
+        ctx.fillStyle = dark ? "rgba(255,255,255,0.28)" : "rgba(0,0,0,0.34)";
+        ctx.textAlign = "center";
+
+        years.forEach((yr) => {
+          const x = -xSpan / 2 + ((yr - 1997) / (2025 - 1997)) * xSpan;
+          ctx.beginPath();
+          ctx.moveTo(x, yTop - 36);
+          ctx.lineTo(x, yBot + 36);
+          ctx.stroke();
+          ctx.fillText(String(yr), x, yTop - 46);
+        });
+
+        ctx.textAlign = "right";
+        CATEGORIES.forEach((cat, i) => {
+          const ly = yTop + i * laneGap;
+          ctx.fillText(cat.short, -xSpan / 2 - 24, ly + 4);
+        });
+        ctx.restore();
+      }
+
+      // Build hover neighborhood
+      const hovered = gGraph.hoveredId;
+      const neighbors = new Set();
+      if (hovered) {
+        neighbors.add(hovered);
+        gGraph.edges.forEach((e) => {
+          if (e.kind === "bridge" && !state.showBridges) return;
+          if (e.from === hovered) neighbors.add(e.to);
+          if (e.to === hovered) neighbors.add(e.from);
+        });
+      }
+
+      const nodeMap = Object.fromEntries(gGraph.nodes.map((n) => [n.id, n]));
+
+      // Draw edges
+      gGraph.edges.forEach((e) => {
+        if (e.kind === "bridge" && !state.showBridges) return;
+        const a = nodeMap[e.from];
+        const b = nodeMap[e.to];
+        if (!a || !b) return;
+        const isHot = hovered && (e.from === hovered || e.to === hovered);
+        const dim = hovered && !isHot;
+
+        ctx.save();
+        ctx.beginPath();
+        if (e.kind === "bridge") {
+          const mx = (a.x + b.x) / 2 + (b.y - a.y) * 0.14;
+          const my = (a.y + b.y) / 2 - (b.x - a.x) * 0.14;
+          ctx.moveTo(a.x, a.y);
+          ctx.quadraticCurveTo(mx, my, b.x, b.y);
+          ctx.setLineDash([4 / gGraph.cam.zoom, 4 / gGraph.cam.zoom]);
+        } else {
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+        }
+
+        if (isHot) {
+          ctx.strokeStyle = "rgba(201, 104, 104, 0.85)";
+          ctx.lineWidth = 1.6 / gGraph.cam.zoom;
+        } else if (e.kind === "bridge") {
+          ctx.strokeStyle = dim ? "rgba(160,70,70,0.06)" : "rgba(160,70,70,0.28)";
+          ctx.lineWidth = 1 / gGraph.cam.zoom;
+        } else {
+          ctx.strokeStyle = dim
+            ? (dark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.04)")
+            : (dark ? "rgba(255,255,255,0.16)" : "rgba(0,0,0,0.16)");
+          ctx.lineWidth = 1 / gGraph.cam.zoom;
+        }
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Draw nodes
+      gGraph.nodes.forEach((n) => {
+        const isHover = hovered === n.id;
+        const inHood = hovered && neighbors.has(n.id);
+        const dim = hovered && !inHood;
+
+        ctx.save();
+        ctx.globalAlpha = dim ? 0.16 : 1;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, isHover ? n.r + 1.5 : n.r, 0, Math.PI * 2);
+
+        if (n.gen === 0) {
+          ctx.fillStyle = isHover ? "#d67777" : "#a85252";
+        } else if (n.gen === 1) {
+          ctx.fillStyle = inHood ? "#c96868" : (dark ? "#969696" : "#66666c");
+        } else {
+          ctx.fillStyle = inHood ? "#c96868" : (dark ? "#6c6c6c" : "#8c8c94");
+        }
+        ctx.fill();
+
+        if (n.id === state.selectedId) {
+          ctx.lineWidth = 1.8 / gGraph.cam.zoom;
+          ctx.strokeStyle = dark ? "#ececec" : "#222222";
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      // Zoom-gated Obsidian labels
+      const zoomAlpha = Math.max(0, Math.min(1, (gGraph.cam.zoom - state.fadeThreshold) / 0.35));
+      ctx.save();
+      ctx.font = `${11.5 / Math.pow(gGraph.cam.zoom, 0.45)}px Inter, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+
+      gGraph.nodes.forEach((n) => {
+        const inHood = hovered && neighbors.has(n.id);
+        const alpha = inHood ? 1 : (hovered ? 0 : zoomAlpha);
+        if (alpha <= 0.02) return;
+
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = inHood ? (dark ? "#f0f0f0" : "#111111") : (dark ? "#b8b8b8" : "#44444a");
+        const shortName = n.name.split("&")[0].split(",")[0].trim();
+        ctx.fillText(shortName, n.x, n.y + n.r + 4 / gGraph.cam.zoom);
+      });
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    function screenToWorld(clientX, clientY) {
+      const canvas = document.getElementById("globalGraphCanvas");
+      const rect = canvas.getBoundingClientRect();
+      const sx = clientX - rect.left;
+      const sy = clientY - rect.top;
+      return {
+        x: (sx - gGraph.w / 2) / gGraph.cam.zoom + gGraph.cam.x,
+        y: (sy - gGraph.h / 2) / gGraph.cam.zoom + gGraph.cam.y
+      };
+    }
+
+    function hitGlobalNode(clientX, clientY) {
+      const w = screenToWorld(clientX, clientY);
+      const pad = 7 / gGraph.cam.zoom;
+      for (let i = gGraph.nodes.length - 1; i >= 0; i--) {
+        const n = gGraph.nodes[i];
+        const dx = w.x - n.x;
+        const dy = w.y - n.y;
+        const rr = n.r + pad;
+        if (dx * dx + dy * dy <= rr * rr) return n;
+      }
+      return null;
+    }
+
+    function zoomAroundPoint(factor, clientX, clientY) {
+      const canvas = document.getElementById("globalGraphCanvas");
+      const rect = canvas.getBoundingClientRect();
+      const sx = clientX - rect.left;
+      const sy = clientY - rect.top;
+
+      const beforeX = (sx - gGraph.w / 2) / gGraph.targetCam.zoom + gGraph.targetCam.x;
+      const beforeY = (sy - gGraph.h / 2) / gGraph.targetCam.zoom + gGraph.targetCam.y;
+
+      const nextZoom = Math.max(0.28, Math.min(3.5, gGraph.targetCam.zoom * factor));
+      gGraph.targetCam.zoom = nextZoom;
+      gGraph.targetCam.x = beforeX - (sx - gGraph.w / 2) / nextZoom;
+      gGraph.targetCam.y = beforeY - (sy - gGraph.h / 2) / nextZoom;
+      scheduleGraphFrame();
+    }
+
+    function bindGlobalGraphEvents() {
+      const canvas = document.getElementById("globalGraphCanvas");
+
+      canvas.addEventListener("mousedown", (e) => {
+        if (e.button !== 0) return;
+        gGraph.dragging = true;
+        gGraph.dragMoved = false;
+        gGraph.vel = { x: 0, y: 0 };
+        gGraph.lastPtr = { x: e.clientX, y: e.clientY };
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (gGraph.dragging) {
+          const dx = e.clientX - gGraph.lastPtr.x;
+          const dy = e.clientY - gGraph.lastPtr.y;
+          if (Math.abs(dx) + Math.abs(dy) > 2) gGraph.dragMoved = true;
+          gGraph.cam.x -= dx / gGraph.cam.zoom;
+          gGraph.cam.y -= dy / gGraph.cam.zoom;
+          gGraph.targetCam.x = gGraph.cam.x;
+          gGraph.targetCam.y = gGraph.cam.y;
+          gGraph.vel = { x: dx * 0.45, y: dy * 0.45 };
+          gGraph.lastPtr = { x: e.clientX, y: e.clientY };
+          scheduleGraphFrame();
+          return;
+        }
+        if (document.getElementById("graphStage").classList.contains("hidden")) return;
+        const hit = hitGlobalNode(e.clientX, e.clientY);
+        const hid = hit ? hit.id : null;
+        if (hid !== gGraph.hoveredId) {
+          gGraph.hoveredId = hid;
+          canvas.style.cursor = hid ? "pointer" : "grab";
+          scheduleGraphFrame();
+        }
+      });
+
+      window.addEventListener("mouseup", (e) => {
+        if (!gGraph.dragging) return;
+        gGraph.dragging = false;
+        if (!gGraph.dragMoved) {
+          const hit = hitGlobalNode(e.clientX, e.clientY);
+          if (hit) openNote(hit.id, true);
+        } else {
+          scheduleGraphFrame();
+        }
+      });
+
+      canvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.14 : 0.88;
+        zoomAroundPoint(factor, e.clientX, e.clientY);
+      }, { passive: false });
+
+      // Touch pan + focal-point pinch zoom + tap-to-open
+      canvas.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+          gGraph.dragging = true;
+          gGraph.dragMoved = false;
+          gGraph.vel = { x: 0, y: 0 };
+          gGraph.lastPtr = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        } else if (e.touches.length === 2) {
+          gGraph.dragging = false;
+          gGraph.pinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+        }
+      }, { passive: true });
+
+      canvas.addEventListener("touchmove", (e) => {
+        e.preventDefault();
+        if (e.touches.length === 1 && gGraph.dragging) {
+          const t = e.touches[0];
+          const dx = t.clientX - gGraph.lastPtr.x;
+          const dy = t.clientY - gGraph.lastPtr.y;
+          if (Math.abs(dx) + Math.abs(dy) > 3) gGraph.dragMoved = true;
+          gGraph.cam.x -= dx / gGraph.cam.zoom;
+          gGraph.cam.y -= dy / gGraph.cam.zoom;
+          gGraph.targetCam.x = gGraph.cam.x;
+          gGraph.targetCam.y = gGraph.cam.y;
+          gGraph.vel = { x: dx * 0.55, y: dy * 0.55 };
+          gGraph.lastPtr = { x: t.clientX, y: t.clientY };
+          scheduleGraphFrame();
+        } else if (e.touches.length === 2 && gGraph.pinchDist > 0) {
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+          const midY = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+          zoomAroundPoint(dist / gGraph.pinchDist, midX, midY);
+          gGraph.pinchDist = dist;
+        }
+      }, { passive: false });
+
+      canvas.addEventListener("touchend", (e) => {
+        if (gGraph.dragging && !gGraph.dragMoved && e.changedTouches.length === 1) {
+          const t = e.changedTouches[0];
+          const hit = hitGlobalNode(t.clientX, t.clientY);
+          if (hit) openNote(hit.id, true);
+        }
+        gGraph.dragging = false;
+        gGraph.pinchDist = 0;
+        scheduleGraphFrame();
+      });
+    }
+
+    /* ==========================================================================
+       8. Master Render & Event Wiring
+       ========================================================================== */
+    function renderAll() {
+      const activeTab = state.tabs[state.activeTabIdx];
+      const isGraph = activeTab && activeTab.type === "graph";
+
+      document.getElementById("readingScroll").classList.toggle("hidden", isGraph);
+      document.getElementById("graphStage").classList.toggle("hidden", !isGraph);
+
+      renderTabBar();
+      renderExplorer();
+      renderProgress();
+      applyPreferences();
+
+      if (isGraph) {
+        resizeGlobalCanvas();
+        scheduleGraphFrame();
+      } else {
+        renderReadingPane();
+        rebuildLocalGraph();
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initGlobalGraph();
+      bindLocalGraphEvents();
+      bindGlobalGraphEvents();
+
+      // Topbar controls
+      document.getElementById("menuToggleBtn").addEventListener("click", () => {
+        if (isMobile()) {
+          state.mobileExplorerOpen = !state.mobileExplorerOpen;
+          if (state.mobileExplorerOpen) state.mobileOutlineOpen = false;
+        } else {
+          state.sidebarOpen = !state.sidebarOpen;
+          safeStore.set("nq7_sidebar", state.sidebarOpen);
+        }
+        applyPreferences();
+        resizeGlobalCanvas();
+      });
+
+      document.getElementById("brandBtn").addEventListener("click", () => {
+        openNote(RAW_NOTES[0].id, false);
+      });
+
+      document.getElementById("openGraphBtn").addEventListener("click", openGraphTab);
+      document.getElementById("expandGraphLink").addEventListener("click", openGraphTab);
+
+      document.getElementById("fontDecBtn").addEventListener("click", () => {
+        state.scale = Math.max(0.8, Math.round((state.scale - 0.1) * 10) / 10);
+        safeStore.set("nq7_scale", state.scale);
+        applyPreferences();
+      });
+
+      document.getElementById("fontIncBtn").addEventListener("click", () => {
+        state.scale = Math.min(1.4, Math.round((state.scale + 0.1) * 10) / 10);
+        safeStore.set("nq7_scale", state.scale);
+        applyPreferences();
+      });
+
+      document.getElementById("snapThirdBtn").addEventListener("click", () => {
+        state.sidebarOpen = true;
+        state.sidebarWidth = Math.round(window.innerWidth / 3);
+        safeStore.set("nq7_sidebar", true);
+        safeStore.set("nq7_width", state.sidebarWidth);
+        applyPreferences();
+        resizeGlobalCanvas();
+      });
+
+      document.getElementById("outlineToggleBtn").addEventListener("click", () => {
+        if (isCompact()) {
+          state.mobileOutlineOpen = !state.mobileOutlineOpen;
+          if (state.mobileOutlineOpen) state.mobileExplorerOpen = false;
+        } else {
+          state.outlineOpen = !state.outlineOpen;
+          safeStore.set("nq7_outline", state.outlineOpen);
+        }
+        applyPreferences();
+        drawLocalGraph();
+        resizeGlobalCanvas();
+      });
+
+      const toggleTheme = () => {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        safeStore.set("nq7_theme", state.theme);
+        applyPreferences();
+        drawLocalGraph();
+        scheduleGraphFrame();
+      };
+      document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
+
+      // Slim Obsidian left ribbon actions
+      document.getElementById("ribbonExplorerBtn").addEventListener("click", () => {
+        state.explorerTab = "explorer";
+        state.sidebarOpen = true;
+        safeStore.set("nq7_sidebar", true);
+        applyPreferences();
+        renderExplorer();
+        resizeGlobalCanvas();
+      });
+      document.getElementById("ribbonGraphBtn").addEventListener("click", openGraphTab);
+      document.getElementById("ribbonSearchBtn").addEventListener("click", () => {
+        state.explorerTab = "explorer";
+        state.sidebarOpen = true;
+        safeStore.set("nq7_sidebar", true);
+        applyPreferences();
+        renderExplorer();
+        document.getElementById("searchInput").focus();
+      });
+      document.getElementById("ribbonSavedBtn").addEventListener("click", () => {
+        state.explorerTab = "saved";
+        state.sidebarOpen = true;
+        safeStore.set("nq7_sidebar", true);
+        applyPreferences();
+        renderExplorer();
+      });
+      document.getElementById("ribbonThemeBtn").addEventListener("click", toggleTheme);
+
+      // Explorer tabs & expand/collapse
+      document.getElementById("tabExplorerBtn").addEventListener("click", () => {
+        state.explorerTab = "explorer";
+        applyPreferences();
+        renderExplorer();
+      });
+      document.getElementById("tabSavedBtn").addEventListener("click", () => {
+        state.explorerTab = "saved";
+        applyPreferences();
+        renderExplorer();
+      });
+
+      document.getElementById("expandAllBtn").addEventListener("click", () => {
+        CATEGORIES.forEach((c) => (state.openCats[c.id] = true));
+        RAW_NOTES.forEach((n) => {
+          if (CHILDREN_MAP[n.id]?.length) state.openFolders[n.id] = true;
+        });
+        safeStore.set("nq7_openCats", state.openCats);
+        safeStore.set("nq7_openFolders", state.openFolders);
+        renderExplorer();
+      });
+
+      document.getElementById("collapseAllBtn").addEventListener("click", () => {
+        state.openCats = {};
+        state.openFolders = {};
+        safeStore.set("nq7_openCats", state.openCats);
+        safeStore.set("nq7_openFolders", state.openFolders);
+        renderExplorer();
+      });
+
+      // Search input & clear
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClearBtn");
+      searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        searchClear.classList.toggle("visible", state.search.length > 0);
+        renderExplorer();
+      });
+      searchClear.addEventListener("click", () => {
+        state.search = "";
+        searchInput.value = "";
+        searchClear.classList.remove("visible");
+        renderExplorer();
+        searchInput.focus();
+      });
+
+      // Resizable splitter
+      const splitter = document.getElementById("splitter");
+      let resizing = false;
+      splitter.addEventListener("mousedown", () => {
+        resizing = true;
+        splitter.classList.add("dragging");
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!resizing) return;
+        const w = Math.max(220, Math.min(window.innerWidth * 0.52, e.clientX - 38));
+        state.sidebarWidth = Math.round(w);
+        document.getElementById("explorerPane").style.width = `${state.sidebarWidth}px`;
+        resizeGlobalCanvas();
+      });
+      window.addEventListener("mouseup", () => {
+        if (!resizing) return;
+        resizing = false;
+        splitter.classList.remove("dragging");
+        safeStore.set("nq7_width", state.sidebarWidth);
+      });
+
+      // Graph layout switcher & settings
+      document.querySelectorAll(".layout-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.layout === state.graphLayout);
+        btn.addEventListener("click", () => switchGraphLayout(btn.dataset.layout));
+      });
+
+      const pop = document.getElementById("graphPopover");
+      document.getElementById("graphSettingsBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        pop.classList.toggle("open");
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".graph-settings-wrap")) pop.classList.remove("open");
+      });
+
+      const fadeSlider = document.getElementById("fadeThresholdSlider");
+      const fadeLabel = document.getElementById("fadeValLabel");
+      fadeSlider.value = String(state.fadeThreshold);
+      fadeLabel.textContent = `${state.fadeThreshold.toFixed(2)}x`;
+      fadeSlider.addEventListener("input", (e) => {
+        state.fadeThreshold = parseFloat(e.target.value);
+        fadeLabel.textContent = `${state.fadeThreshold.toFixed(2)}x`;
+        safeStore.set("nq7_fade", state.fadeThreshold);
+        scheduleGraphFrame();
+      });
+
+      const bridgesCheck = document.getElementById("showBridgesCheck");
+      bridgesCheck.checked = state.showBridges;
+      bridgesCheck.addEventListener("change", (e) => {
+        state.showBridges = e.target.checked;
+        safeStore.set("nq7_bridges", state.showBridges);
+        scheduleGraphFrame();
+      });
+
+      document.getElementById("graphFitBtn").addEventListener("click", fitGlobalGraph);
+      document.getElementById("graphZoomInBtn").addEventListener("click", () => {
+        gGraph.targetCam.zoom = Math.min(3.5, gGraph.targetCam.zoom * 1.25);
+        scheduleGraphFrame();
+      });
+      document.getElementById("graphZoomOutBtn").addEventListener("click", () => {
+        gGraph.targetCam.zoom = Math.max(0.28, gGraph.targetCam.zoom * 0.8);
+        scheduleGraphFrame();
+      });
+
+      // Mobile backdrop & swipe-to-close gestures
+      document.getElementById("mobileBackdrop").addEventListener("click", closeMobileDrawers);
+
+      let swipeX = 0;
+      const expPane = document.getElementById("explorerPane");
+      expPane.addEventListener("touchstart", (e) => { swipeX = e.touches[0].clientX; }, { passive: true });
+      expPane.addEventListener("touchend", (e) => {
+        if (isMobile() && state.mobileExplorerOpen && swipeX - e.changedTouches[0].clientX > 55) closeMobileDrawers();
+      }, { passive: true });
+
+      const rightPane = document.getElementById("rightPane");
+      rightPane.addEventListener("touchstart", (e) => { swipeX = e.touches[0].clientX; }, { passive: true });
+      rightPane.addEventListener("touchend", (e) => {
+        if (isCompact() && state.mobileOutlineOpen && e.changedTouches[0].clientX - swipeX > 55) closeMobileDrawers();
+      }, { passive: true });
+
+      // Reading scroll-spy for outline
+      const readingScroll = document.getElementById("readingScroll");
+      readingScroll.addEventListener("scroll", () => {
+        const ids = ["sec-properties", "sec-overview", "sec-papers", "sec-lineage"];
+        let activeId = ids[0];
+        const topOffset = readingScroll.getBoundingClientRect().top + 80;
+        ids.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= topOffset) activeId = id;
+        });
+        document.querySelectorAll(".outline-link").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.target === activeId);
+        });
+      }, { passive: true });
+
+      // Keyboard shortcuts (Ctrl/Cmd+K or / to search, Escape to close drawers)
+      document.addEventListener("keydown", (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          if (isMobile()) state.mobileExplorerOpen = true;
+          else state.sidebarOpen = true;
+          applyPreferences();
+          searchInput.focus();
+        } else if (e.key === "/" && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if (e.key === "Escape") {
+          pop.classList.remove("open");
+          closeMobileDrawers();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        applyPreferences();
+        drawLocalGraph();
+        resizeGlobalCanvas();
+      });
+
+      // Boot
+      renderAll();
+      fitGlobalGraph();
+    });
+  </script>
+</body>
+</html>
